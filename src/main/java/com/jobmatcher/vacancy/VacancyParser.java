@@ -43,7 +43,7 @@ public class VacancyParser {
 	 * and the list of errors.
 	 *
 	 * @throws VacancyParsingException if the corrected answer still has errors
-	 * @throws IllegalStateException if the model returns no answer
+	 * @throws NoModelAnswerException if the model returns no answer
 	 */
 	public Vacancy parse(String text) {
 		String system = prompts.vacancyParseSystem();
@@ -73,7 +73,7 @@ public class VacancyParser {
 			.entity(new RawAnswerConverter());
 		if (raw == null || raw.text().isBlank()) {
 			log.warn("Vacancy attempt {} returned no answer", attempt);
-			throw new IllegalStateException("The model returned no answer");
+			throw new NoModelAnswerException("The model returned no answer on attempt " + attempt);
 		}
 		log.debug("Vacancy attempt {} answer: {}", attempt, raw.text());
 		if (raw.vacancy() == null) {
