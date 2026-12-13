@@ -1,0 +1,161 @@
+# Candidate profile used by POST /api/vacancies/match (tool getCandidateProfile).
+# Filled in from the LinkedIn profile export (Profile.pdf). Field names and allowed values follow
+# com.jobmatcher.profile.CandidateProfile; the file is validated on startup.
+
+name: Evgeniia Bogdanovskaia
+
+headline: Lead Developer | Java | Go | Python | Backend | DevOps
+
+location: Barcelona, Spain
+
+# Professional experience since April 2007.
+yearsOfExperience: 19
+
+# INTERN, JUNIOR, MIDDLE, SENIOR, LEAD or PRINCIPAL. Current title is Lead Software Developer; SENIOR is
+# the target for the move into AI/LLM roles.
+targetGrade: SENIOR
+
+# Short common names, the way vacancies list them.
+skills:
+  - Java
+  - Go
+  - Python
+  - Spring Boot
+  - Spring Framework
+  - Spring Data
+  - Spring Security
+  - Spring Cloud
+  - Spring Sleuth
+  - Spring Native
+  - Microservices
+  - Web services
+  - Java EE
+  - JMS
+  - Kafka
+  - PostgreSQL
+  - MongoDB
+  - Elasticsearch
+  - Oracle
+  - MySQL
+  - Sybase
+  - Hibernate
+  - Docker
+  - Kubernetes
+  - OpenShift
+  - AWS
+  - GitLab CI
+  - Jenkins
+  - Bamboo
+  - Jaeger
+  - Swagger
+  - WireMock
+  - JMeter
+  - Groovy
+  - Grails
+  - GWT
+  - JSP/Servlet
+  - Swing
+  - Oracle ADF
+  - jQuery
+  - Backbone.js
+  - Atlassian Plugin SDK
+  - Sidecars
+  - Proofs of concept
+  - Technical documentation
+  - Performance profiling
+  - Load testing
+  - Unit testing
+  - Integration testing
+  - Code review
+  - Technical interviewing
+  - Scrum
+  - SAFe
+
+# Not in the LinkedIn export: confirmed by the candidate.
+languages:
+  - language: Russian
+    level: native
+  - language: English
+    level: B2
+
+# Most recent first.
+experience:
+  - company: T-Systems Iberia
+    role: Lead Software Developer
+    period: November 2022 - Present
+    highlights:
+      - Moved to Barcelona to continue the Gigabit Large Solution project for Deutsche Telekom
+      - Gigabit Large Solution builds a gigabit fiber network in Germany; the software covers customer and partner interaction, network design and implementation, fiber infrastructure management and inventory
+      - Implemented common solutions, shared Spring Boot starters and sidecars in Go
+      - Ran many proofs of concept, such as new technology investigations and integrations with new systems
+      - Wrote configuration scripts with GitLab CI, Go and Python
+      - Took part in architecture meetings, wrote technical documentation and interviewed candidates
+      - Worked in Scrum and SAFe (Scaled Agile Framework)
+      - "Stack: Java, microservices, Spring Boot, Spring Data, Spring Security, Spring Cloud, Spring Sleuth, Spring Native, Jaeger, Swagger, PostgreSQL, MongoDB, Kafka, Elasticsearch, Docker, Kubernetes/OpenShift, AWS, Go, Python, GitLab CI, WireMock, JMeter"
+  - company: Deutsche Telekom IT Solutions
+    role: Lead Software Developer
+    period: April 2019 - November 2022
+    highlights:
+      - Gigabit Large Solution for Deutsche Telekom, building a gigabit fiber network in Germany
+      - Implemented common solutions and shared Spring Boot starters
+      - Ran many proofs of concept, such as new technology investigations and integrations with new systems
+      - Wrote configuration scripts with GitLab CI, Go and Python
+      - Took part in architecture meetings, wrote technical documentation and took part in hiring interviews
+      - Worked in Scrum and SAFe (Scaled Agile Framework)
+      - "Stack: Java, microservices, Spring Boot, Spring Data, Spring Security, Spring Cloud, Spring Sleuth, Spring Native, Jaeger, Swagger, PostgreSQL, MongoDB, Elasticsearch, Docker, Kubernetes/OpenShift, AWS, Go, Python, GitLab CI, WireMock, JMeter"
+  - company: EPAM Systems
+    role: Senior Software Developer
+    period: May 2017 - April 2019
+    highlights:
+      - Built a system for storing, editing and workflow processing of legal documents
+      - Implemented new features from business requirements and clarified requirements with customers
+      - Wrote technical documentation, unit and integration tests; did code review, refactoring and optimisation
+      - "Stack: Java, Spring, JMS, Oracle, web services, Groovy, Grails"
+  - company: Luxoft
+    role: Senior Software Developer
+    period: October 2013 - May 2017
+    highlights:
+      - Built Confluence plugins for Luxoft and the Atlassian Marketplace (Atlassian Plugin SDK, MySQL, web services, AJS, jQuery, Backbone)
+      - Built a system for an investment bank (Spring, JMS, Sybase, web services, GWT)
+      - Wrote unit, integration, load and stress tests; profiled and improved application performance
+      - Set up automated builds with Jenkins and Bamboo
+      - Did code review, refactoring and optimisation, and wrote technical documentation
+  - company: TelePosition Project
+    role: Senior Software Developer
+    period: July 2012 - July 2013
+    highlights:
+      - Built an application for remote monitoring and management of a vending machine network (Spring, JMS, Hibernate, PostgreSQL, web services, J2ME)
+      - Chose the project's tools, technologies and protocols
+      - Analysed customer requirements and similar systems, wrote requirements for contractors and designed new features
+      - Presented demos to clients
+  - company: RAMEC-VS
+    role: Software Developer
+    period: March 2009 - July 2012
+    highlights:
+      - Built an application for visual data analysis that shows objects and their links as graphs, tables and reports (RPC, Oracle DB, Oracle ADF, Swing, Yahoo UI, Dojo)
+      - Analysed customer requirements and took part in feature design
+      - Tested the product on real data
+      - Led a junior Java developer
+  - company: NIC SPb ETU
+    role: Software Developer
+    period: April 2007 - March 2009
+    highlights:
+      - Built an application for electronic customs goods declaration (JSP/Servlet, Hibernate, GWT, XML, HTML)
+      - Implemented new features and unit tests
+
+education:
+  - institution: Saint Petersburg State Electrotechnical University "LETI"
+    degree: Engineer, Computer Science
+    period: 2002 - 2008
+
+# Not in the LinkedIn export: confirmed by the candidate. Used for red flags in the match.
+preferences:
+  # Acceptable work formats: any of OFFICE, HYBRID, REMOTE.
+  workFormats: [REMOTE, HYBRID]
+  # true if you're willing to relocate for the job, false if not.
+  relocation: true
+  # Lowest acceptable base salary.
+  minSalary:
+    amount: 100000
+    currency: EUR
+    period: YEAR

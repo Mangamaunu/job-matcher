@@ -2,3 +2,6 @@ spring:
   ai:
     anthropic:
       api-key: test-key-not-used
+
+job-matcher:
+  profile-path: classpath:profile/candidate.yaml
