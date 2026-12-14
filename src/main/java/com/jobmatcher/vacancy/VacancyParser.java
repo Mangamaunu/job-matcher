@@ -1,5 +1,8 @@
 package com.jobmatcher.vacancy;
 
+import com.jobmatcher.llm.NoModelAnswerException;
+import com.jobmatcher.llm.RawAnswer;
+import com.jobmatcher.llm.RawAnswerConverter;
 import com.jobmatcher.prompt.Prompts;
 import jakarta.validation.Validator;
 import org.jspecify.annotations.Nullable;
@@ -9,8 +12,6 @@ import org.springframework.ai.chat.client.AdvisorParams;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.UserMessage;
-import org.springframework.ai.converter.BeanOutputConverter;
-import org.springframework.ai.converter.StructuredOutputConverter;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,6 +26,8 @@ import java.util.function.UnaryOperator;
 public class VacancyParser {
 
 	private static final Logger log = LoggerFactory.getLogger(VacancyParser.class);
+
+	private static final RawAnswerConverter<Vacancy> CONVERTER = new RawAnswerConverter<>(Vacancy.class);
 
 	private final ChatClient chatClient;
 
@@ -68,23 +71,23 @@ public class VacancyParser {
 	}
 
 	private Answer ask(int attempt, UnaryOperator<ChatClient.ChatClientRequestSpec> messages) {
-		RawAnswer raw = messages.apply(chatClient.prompt().advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT))
+		RawAnswer<Vacancy> raw = messages.apply(chatClient.prompt().advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT))
 			.call()
-			.entity(new RawAnswerConverter());
+			.entity(CONVERTER);
 		if (raw == null || raw.text().isBlank()) {
 			log.warn("Vacancy attempt {} returned no answer", attempt);
 			throw new NoModelAnswerException("The model returned no answer on attempt " + attempt);
 		}
 		log.debug("Vacancy attempt {} answer: {}", attempt, raw.text());
-		if (raw.vacancy() == null) {
+		if (raw.value() == null) {
 			return new Answer(raw.text(), null, List.of("(response): " + raw.conversionError()));
 		}
-		List<String> errors = validator.validate(raw.vacancy())
+		List<String> errors = validator.validate(raw.value())
 			.stream()
 			.map(violation -> violation.getPropertyPath() + ": " + violation.getMessage())
 			.sorted()
 			.toList();
-		return new Answer(raw.text(), raw.vacancy(), errors);
+		return new Answer(raw.text(), raw.value(), errors);
 	}
 
 	/**
@@ -95,45 +98,5 @@ public class VacancyParser {
 	 * @param errors {@code path: message} lines for everything wrong with the answer; empty if it is valid
 	 */
 	private record Answer(String text, @Nullable Vacancy vacancy, List<String> errors) {
-	}
-
-	/**
-	 * The model's answer before validation.
-	 *
-	 * @param text the answer as the model returned it
-	 * @param vacancy the converted answer, or {@code null} if it couldn't be read as a {@code Vacancy}
-	 * @param conversionError why the conversion failed, or {@code null} if it succeeded
-	 */
-	private record RawAnswer(String text, @Nullable Vacancy vacancy, @Nullable String conversionError) {
-	}
-
-	/**
-	 * Offers the {@link Vacancy} schema and format to the model like {@link BeanOutputConverter} does, but keeps the
-	 * answer's text and turns a conversion failure into a {@link RawAnswer} instead of an exception.
-	 */
-	private static final class RawAnswerConverter implements StructuredOutputConverter<RawAnswer> {
-
-		private static final BeanOutputConverter<Vacancy> VACANCY_CONVERTER = new BeanOutputConverter<>(Vacancy.class);
-
-		@Override
-		public String getFormat() {
-			return VACANCY_CONVERTER.getFormat();
-		}
-
-		@Override
-		public String getJsonSchema() {
-			return VACANCY_CONVERTER.getJsonSchema();
-		}
-
-		@Override
-		public RawAnswer convert(String text) {
-			try {
-				return new RawAnswer(text, VACANCY_CONVERTER.convert(text), null);
-			}
-			catch (RuntimeException ex) {
-				return new RawAnswer(text, null, "could not be read as the requested JSON object: "
-						+ ex.getMessage().lines().findFirst().orElse(ex.getClass().getSimpleName()));
-			}
-		}
 	}
 }
