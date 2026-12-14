@@ -1,4 +1,4 @@
-package com.jobmatcher.vacancy;
+package com.jobmatcher.llm;
 
 /** Thrown when the model returns no text at all, for example because a safety filter stopped it. */
 public class NoModelAnswerException extends RuntimeException {

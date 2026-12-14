@@ -2,7 +2,8 @@ package com.jobmatcher.web;
 
 import com.anthropic.errors.AnthropicException;
 import com.anthropic.errors.AnthropicServiceException;
-import com.jobmatcher.vacancy.NoModelAnswerException;
+import com.jobmatcher.llm.NoModelAnswerException;
+import com.jobmatcher.match.MatchValidationException;
 import com.jobmatcher.vacancy.VacancyParsingException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,8 +20,8 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 /**
  * Turns errors into {@link ProblemDetail} responses: 400 for an invalid request (via
- * {@link ResponseEntityExceptionHandler}), 422 when the model's answer can't be made valid, 502 when the language model
- * provider fails or returns nothing. Validation errors are listed in an {@code errors} property as
+ * {@link ResponseEntityExceptionHandler}), 422 when the model's parse or match can't be made valid, 502 when the
+ * language model provider fails or returns nothing. Validation errors are listed in an {@code errors} property as
  * {@code path: message} lines.
  */
 @RestControllerAdvice
@@ -46,6 +47,15 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 		ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT,
 				"The model's answer was still invalid after one correction attempt.");
 		problem.setTitle("Vacancy could not be parsed");
+		problem.setProperty("errors", ex.getErrors());
+		return problem;
+	}
+
+	@ExceptionHandler(MatchValidationException.class)
+	ProblemDetail handleMatchValidation(MatchValidationException ex) {
+		ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT,
+				"The model's answer was still invalid after one correction attempt.");
+		problem.setTitle("Vacancy could not be matched");
 		problem.setProperty("errors", ex.getErrors());
 		return problem;
 	}
