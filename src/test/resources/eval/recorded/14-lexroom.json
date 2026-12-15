@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"Lexroom\",\"grade\":\"SENIOR\",\"languages\":[{\"language\":\"English\",\"level\":\"fluent\"},{\"language\":\"Italian\"}],\"location\":\"Barcelona, Spain\",\"niceToHaveSkills\":[\"MLOps\",\"Pre-training LLMs\",\"Deploying large-scale models\"],\"requiredSkills\":[\"ML pipelines\",\"Python\",\"LLM research\",\"Deep learning\",\"Full-text search\",\"Vector databases\",\"Large-scale retrieval systems\"],\"salary\":{\"currency\":\"EUR\",\"max\":100000,\"min\":70000,\"period\":\"YEAR\"},\"title\":\"Senior AI Engineer\",\"workFormat\":\"HYBRID\"}" ]
+}

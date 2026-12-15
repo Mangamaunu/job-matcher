@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"Logicalis Spain\",\"grade\":\"JUNIOR\",\"languages\":[],\"location\":\"Barcelona, Spain\",\"niceToHaveSkills\":[\"Generative AI\",\"LLMs\",\"prompting\",\"AI agents\",\"RAG\",\"React\",\"FastAPI\",\"Flask\",\"Django\"],\"requiredSkills\":[\"ChatGPT\",\"Microsoft Copilot\",\"Claude\",\"GitHub Copilot\",\"Python\",\"JavaScript\",\"REST APIs\",\"relational databases\"],\"title\":\"AI Engineer Junior\",\"workFormat\":\"HYBRID\"}" ]
+}

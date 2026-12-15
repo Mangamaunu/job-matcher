@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"Qonto\",\"grade\":\"SENIOR\",\"languages\":[],\"location\":\"Barcelona, Spain\",\"niceToHaveSkills\":[],\"requiredSkills\":[\"LLM evaluation\",\"Machine learning\",\"LLMs\",\"Transformer architecture\",\"Agentic systems\",\"Backend development\",\"APIs\"],\"title\":\"Senior AI Engineer\",\"workFormat\":\"HYBRID\"}" ]
+}

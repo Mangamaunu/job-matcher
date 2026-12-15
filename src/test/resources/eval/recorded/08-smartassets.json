@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"SmartAssets\",\"grade\":\"LEAD\",\"languages\":[{\"language\":\"English\"},{\"language\":\"Spanish\"}],\"location\":\"Barcelona, Spain\",\"niceToHaveSkills\":[\"GCP\",\"Front-end technologies\",\"Data engineering\",\"Large datasets\"],\"requiredSkills\":[\"Git\",\"Docker\",\"Container orchestration\",\"Python\",\"TensorFlow\",\"PyTorch\",\"Scikit-learn\",\"Algorithms\",\"Data structures\",\"Software engineering\",\"Deploying AI models in production\",\"Data science\",\"Statistical analysis\"],\"title\":\"AI Engineer / Machine Learning Engineer\",\"workFormat\":\"HYBRID\"}" ]
+}

@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"Lifebit\",\"grade\":\"MIDDLE\",\"languages\":[],\"location\":\"Spain\",\"niceToHaveSkills\":[\"Biological, genomic or clinical data\"],\"relocation\":false,\"requiredSkills\":[\"Python\",\"TypeScript\",\"Langfuse\",\"PyTorch\",\"TensorFlow\",\"JAX\",\"Scikit-learn\",\"LLM\",\"Fine-tuning\",\"RAG\",\"AWS\",\"Azure\",\"GCP\",\"Docker\",\"Kubernetes\"],\"salary\":{\"currency\":\"EUR\",\"max\":90000,\"min\":65000,\"period\":\"YEAR\"},\"title\":\"AI Engineer\",\"workFormat\":\"REMOTE\"}" ]
+}

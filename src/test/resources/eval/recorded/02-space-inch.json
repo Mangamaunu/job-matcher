@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"Space Inch\",\"languages\":[],\"location\":\"EU\",\"niceToHaveSkills\":[\"LLM serving optimization\",\"vLLM\",\"TensorRT-LLM\",\"quantization\",\"LoRA\",\"Retrieval evaluation\",\"Cross-encoder rerankers\",\"Response grading\",\"Cost controls\",\"Token budgeting\",\"Prompt compression\",\"Docker\",\"Kubernetes\",\"CI/CD\",\"LiteLLM\",\"Caching\",\"S3\",\"Kafka\",\"Tenant-aware access controls\",\"Secrets management\",\"Audit logs\",\"Red-teaming\"],\"requiredSkills\":[\"Python\",\"FastAPI\",\"TypeScript\",\"Node.js\",\"NestJS\",\"REST\",\"GraphQL\",\"WebSocket\",\"SSE\",\"LLM\",\"RAG\",\"pgvector\",\"OpenSearch\",\"Chunking strategies\",\"Re-ranking\",\"Hybrid search\",\"Prompt engineering\",\"Guardrails\",\"Structured logging\",\"Tracing\",\"Metrics\",\"Langfuse\",\"A/B testing\",\"CSV ingestion\",\"Schema validation\",\"PII handling\",\"Scheduled jobs\",\"MCP\",\"Agent frameworks\"],\"title\":\"AI Engineer\",\"workFormat\":\"REMOTE\"}" ]
+}
