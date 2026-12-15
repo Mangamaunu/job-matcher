@@ -1,0 +1,32 @@
+title: Generative AI Tech Lead
+company: AXA Partners
+location: Barcelona, Spain
+workFormat: OFFICE
+grade: LEAD
+salary: null
+requiredSkills:
+  - Generative AI
+  - LLM
+  - RAG
+  - Guardrails
+  - Prompt engineering
+  - LLM evaluation
+  - Azure AI services
+  - Software architecture
+  - CI/CD
+  - Automated testing
+  - Configuration management
+  - Observability
+  - Performance engineering
+  - Enterprise architecture
+  - Cybersecurity
+  - Data privacy
+  - ITIL
+  - TOGAF
+  - ISO
+  - GDPR
+niceToHaveSkills: []
+languages:
+  - language: English
+    level: fluent
+relocation: null

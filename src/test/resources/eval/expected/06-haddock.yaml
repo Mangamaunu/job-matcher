@@ -1,0 +1,38 @@
+title: AI Engineer
+company: haddock
+location: Barcelona, Spain
+workFormat: HYBRID
+grade: null
+salary: null
+requiredSkills:
+  - Generative AI
+  - AI agents
+  - Tool use
+  - Guardrails
+  - LLM evaluation
+  - Claude Code
+  - Cursor
+  - Codex
+niceToHaveSkills:
+  - Multi-agent systems
+  - Agent frameworks
+  - Mastra
+  - MCP
+  - Context engineering
+  - Agent memory
+  - LLM-as-a-judge
+  - Langfuse
+  - AI observability
+  - Voice interfaces
+  - Text-to-SQL
+  - Semantic layers
+  - Multimodal LLMs
+  - Document understanding
+  - RAG
+  - Vector databases
+languages:
+  - language: Spanish
+    level: fluent
+  - language: English
+    level: comfortable
+relocation: null

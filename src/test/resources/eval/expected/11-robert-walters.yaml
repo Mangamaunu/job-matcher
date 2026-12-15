@@ -1,0 +1,40 @@
+title: AI Engineer (AI Application Development and Deployment)
+company: Robert Walters
+location: Barcelona, Spain
+workFormat: HYBRID
+grade: null
+salary:
+  min: 45000
+  max: 55000
+  currency: null
+  period: YEAR
+requiredSkills:
+  - AI deployment
+  - Model performance analysis
+  - Multicore optimization
+  - PyTorch
+  - TensorFlow
+niceToHaveSkills:
+  - ONNX Runtime
+  - CUDA
+  - ROCm
+  - AI compilers
+  - OpenXLA
+  - TVM
+  - IREE
+  - vLLM
+  - SGLang
+  - Triton
+  - DeepSpeed
+  - TensorRT
+  - Model accuracy tracking
+  - C++
+  - C/C++ and Python interoperability
+  - CI/CD
+  - Assembly
+  - Bare-metal programming
+  - Software profiling
+languages:
+  - language: English
+    level: C1
+relocation: null

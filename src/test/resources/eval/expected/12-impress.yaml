@@ -1,0 +1,34 @@
+title: Agentic Engineer
+company: Impress
+location: Barcelona, Spain
+workFormat: HYBRID
+grade: null
+salary: null
+requiredSkills:
+  - Python
+  - TypeScript
+  - Go
+  - LLM
+  - Coding agents
+  - Claude Code
+  - Tool use
+  - MCP
+  - Prompt engineering
+  - Agent evaluation
+  - Containers
+  - Kubernetes
+  - CI/CD
+  - GitHub Actions
+  - Git
+  - Observability
+niceToHaveSkills:
+  - Internal developer platforms
+  - Developer tooling
+  - Model routing
+  - Token cost control
+  - LLM observability
+  - Open source
+languages:
+  - language: English
+    level: fluent
+relocation: null

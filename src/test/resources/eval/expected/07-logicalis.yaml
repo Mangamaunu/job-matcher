@@ -1,0 +1,27 @@
+title: AI Engineer Junior
+company: Logicalis Spain
+location: Barcelona, Spain
+workFormat: HYBRID
+grade: JUNIOR
+salary: null
+requiredSkills:
+  - ChatGPT
+  - Microsoft Copilot
+  - Claude
+  - GitHub Copilot
+  - Python
+  - JavaScript
+  - REST APIs
+  - Relational databases
+niceToHaveSkills:
+  - Generative AI
+  - LLM
+  - Prompt engineering
+  - AI agents
+  - RAG
+  - React
+  - FastAPI
+  - Flask
+  - Django
+languages: []
+relocation: null

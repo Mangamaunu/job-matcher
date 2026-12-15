@@ -1,0 +1,31 @@
+title: Principal AI Engineer
+company: Visium
+location: Barcelona, Spain
+workFormat: HYBRID
+grade: PRINCIPAL
+salary: null
+requiredSkills:
+  - Machine learning
+  - Generative AI
+  - LLM
+  - RAG
+  - AI agents
+  - LLM evaluation
+  - MLOps
+  - LLMOps
+  - Model deployment
+  - Model monitoring
+  - Python
+  - Azure
+  - AWS
+  - GCP
+  - Databricks
+  - Snowflake
+niceToHaveSkills:
+  - Consulting
+  - Life sciences
+  - Pharmaceuticals
+languages:
+  - language: English
+    level: fluent
+relocation: null

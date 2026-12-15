@@ -1,0 +1,32 @@
+title: AI Engineer
+company: Lifebit
+location: Spain
+workFormat: REMOTE
+grade: null
+salary:
+  min: 65000
+  max: 90000
+  currency: EUR
+  period: YEAR
+requiredSkills:
+  - Python
+  - TypeScript
+  - Langfuse
+  - PyTorch
+  - TensorFlow
+  - JAX
+  - scikit-learn
+  - LLM
+  - LLM fine-tuning
+  - RAG
+  - AWS
+  - Azure
+  - GCP
+  - Docker
+  - Kubernetes
+niceToHaveSkills:
+  - Biological data
+  - Genomic data
+  - Clinical data
+languages: []
+relocation: null

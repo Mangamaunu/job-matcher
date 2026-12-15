@@ -1,0 +1,48 @@
+# source: https://www.linkedin.com/jobs/view/4500409906/ | retrieved: 2026-12-14
+
+title: Generative AI Tech Lead
+company: AXA Partners
+location: Barcelona, Catalonia, Spain
+
+Within IT Global Solutions, the AI Factory designs, builds, industrializes, and operates scalable AI products for AXA Partners' business and transversal functions. Its mission is to turn validated use cases into secure, reliable, reusable, and production-grade capabilities that can be deployed across countries and business lines. The AI Factory is organized into three to four multidisciplinary squads and operates across Spain and France.
+
+What You’ll Be Doing
+
+As a Generative AI Tech Lead, you will provide hands-on technical leadership for a multidisciplinary squad of five to eight people within one of the squads of the AI Factory. You will be accountable for delivering scalable Generative AI products from engineering design through production deployment and ongoing operation. You will shape the product's technical roadmap, drive industrialization and delivery at scale, and ensure alignment with AXA Partners' architecture, security, data privacy, reliability, and quality standards. You will work closely with Product Owners, engineering and data specialists, business stakeholders, IT teams, vendors, and AXA Group experts to deliver measurable and sustainable business value.
+
+Based in Spain or France, you will join the AI Factory within IT Global Solutions. The AI Factory comprises three to four squads, each combining the skills required to build, deploy, and run AI products at scale. This role is suited to an experienced technical leader who can guide a squad, make sound engineering decisions, and translate product priorities into reliable production outcomes.
+
+Key Responsibilities
+
+Lead the technical direction and day-to-day engineering delivery of a multidisciplinary squad of five to eight people.
+Own and evolve the technical roadmap for Generative AI products in partnership with Product Owners and key stakeholders.
+Design and deliver secure, resilient, maintainable, and reusable AI products that can scale across countries, business lines, and use cases.
+Drive industrialization from development to production, including engineering standards, CI/CD, testing, observability, performance, supportability, and lifecycle management.
+Translate product priorities into delivery plans, technical milestones, dependencies, capacity needs, and realistic timelines.
+Establish and enforce engineering best practices, reference architectures, reusable components, quality gates, and documentation standards.
+Provide technical coaching, conduct design and code reviews, remove delivery blockers, and foster engineering excellence within the squad.
+Collaborate with Security, Architecture, Data Privacy, Infrastructure, Operations, and other platform teams to ensure compliant and production-ready solutions.
+Manage technical risks, non-functional requirements, technical debt, and production readiness throughout the product lifecycle.
+Contribute to AI Factory-wide standards and alignment across the three to four squads, promoting reuse and consistent delivery at scale.
+Oversee production operations and continuous improvement through service performance, incident learnings, user feedback, and measurable product outcomes.
+
+What You’ll Bring
+
+Bachelor's degree or higher in Computer Science, Engineering, or a related field, or equivalent professional experience.
+At least six years of experience in software engineering or IT product delivery, including significant experience with AI or Generative AI solutions.
+Proven experience leading a technical team or squad and delivering complex products into production.
+Strong software engineering and architecture skills, with the ability to design scalable, resilient, secure, and maintainable systems.
+Hands-on knowledge of Generative AI technologies and patterns, including LLMs, RAG, guardrails, prompt engineering, evaluation, and Azure AI services.
+Demonstrated experience with industrialization practices such as CI/CD, automated testing, infrastructure and configuration management, observability, performance engineering, and production support.
+Experience shaping technical roadmaps, managing dependencies and technical debt, and balancing delivery speed with long-term product quality.
+Solid understanding of enterprise architecture, cybersecurity, data privacy, quality, and service management standards and frameworks, such as ITIL, TOGAF, ISO, and GDPR.
+Strong stakeholder management, communication, and coordination skills in an international, cross-functional environment.
+Fluent English, written and spoken. French or Spanish is a plus.
+
+To apply, click on the ‘apply for this job’ button, you’ll then need to log in or create a profile to submit your CV. We’re proud to be an Equal Opportunities Employer and don’t discriminate against employees or potential employees based on protected characteristics. If you have a long-term condition or disability and require adjustments during the application or interview process, please send an email to AXA Partners Global HR Response - globalhr@partners.axa
+
+Who We Are
+
+We’re AXA Partners, experts at designing and delivering assistance solutions and specialised insurance, credit, and lifestyle protection – with and for our partners worldwide. What sets us apart? The expertise and passion of our 8,500+ people, and a strong network of over 55,000 professionals all over the world. Powered by them and our sector-leading technology, we continuously evolve, adapt and thrive – offering solutions and services that make sure we’re always at people’s side, no matter what. Helping others is our passion. Combining the best digital technology with our warm, human touch, we’re always looking at new ways to offer seamless and reassuring experiences when it really matters.
+
+Join a company that helps protect the forests! At AXA Partners, we plant a tree for every new recruit (with a permanent contract)
