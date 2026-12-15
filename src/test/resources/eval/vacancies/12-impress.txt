@@ -1,0 +1,58 @@
+# source: https://www.linkedin.com/jobs/view/4491825751/ | retrieved: 2026-12-14
+
+title: Agentic Engineer
+company: Impress
+location: Barcelona, Catalonia, Spain
+workplace type: hybrid, full-time
+
+Impress is a European leader in clear aligners and orthodontic care, with clinics across Europe and a growing presence in the United States. Our own software runs the whole patient journey: the website and booking, the sales and presales tools, the medical record and treatment planning, the patient app and the clinics' daily operations.
+
+Tech is about 50 people in Barcelona and remote, organized in product squads (Acquisition & Activation, Treatment, Tools) and shared teams (Platform, ML, IT Support). We run on AWS in Frankfurt, Kubernetes, GitOps and event-driven services, and ship to production several times a day.
+
+We are becoming an AI-native engineering organization: agents write, test and review most of the code, while engineers decide what to build, write the specifications and accept the result. By mid-2027 every change goes through our own agentic coding factory.
+
+📢 Why We're Cool
+
+Work with an international and multicultural team
+Competitive salary
+Teeth aligner and whitening benefits
+Collaborative work environment and positive culture
+Opportunities to grow within a fast-paced, innovative company and real start-up experience with big challenges
+Fresh fruits and healthy snacks at the office
+
+🔥 The Role
+
+You build the agentic coding factory that lets our engineers deliver much more with the same team. People decide what to build and accept the result; agents plan, write, test and review each change; a deterministic program runs the line. A first version already works end to end. Your job is to make it the normal way every team works by mid-2027.
+
+🔥 What You'll Do
+
+Build and run the factory: the orchestrator on Kubernetes, isolated workspaces per task, the reviewer agent, and the escalation and retry logic.
+Turn specifications into the unit of work: templates, the contract each repository declares (quality gates, setup), and the evidence a person needs to accept a feature.
+Ship shared skills, guardrails and agent instructions to every repository, and duty agents that triage alerts and fix routine incidents.
+Make it safe to run unattended: short-lived credentials per task, sandboxing, an audit trail of every agent action.
+Measure it: traces and cost per merged PR (Langfuse), share of PRs from agents, delivery per engineer and lead time.
+Coach the squads as they move to working with agents, starting with the pilot teams.
+
+🔥 What You Bring
+
+5+ years as a software engineer, with production experience in Python, TypeScript or Go.
+Hands-on experience building with LLMs: coding agents (Claude Code or similar), tool use and MCP, prompts and skills as code, evaluation of agent output.
+Solid platform skills: containers, Kubernetes, CI/CD (GitHub Actions), Git workflows at scale.
+A strong sense for reliability and security: you design for failure, least privilege and observability.
+You write clearly and like making other engineers faster.
+Fluent English; Spanish is a plus.
+
+🔥 Nice To Have
+
+Built internal developer platforms or developer tooling used by many teams.
+Experience with model routing, token cost control or LLM observability tools.
+Open-source contributions in the AI or developer-tooling space.
+
+🔥 How We Hire
+
+Talent Acquisition call, 30 minutes.
+Interview with the VP of Technology, 30 minutes.
+Technical interview, 60 minutes.
+Final conversation with the VP of Technology, 30 minutes.
+
+At Impress we cultivate a culture of inclusion and diversity. We celebrate our employees' individual strengths, views, and experiences and we encourage all candidates to apply, without regard to race, color, religion, gender identity, sexual orientation, age, national origin, disability, or any other factor

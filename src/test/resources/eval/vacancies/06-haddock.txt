@@ -1,0 +1,97 @@
+# source: https://www.linkedin.com/jobs/view/4495601982/ | retrieved: 2026-12-14
+
+title: AI Engineer
+company: haddock (YC W22)
+location: Barcelona, Catalonia, Spain
+workplace type: hybrid, full-time
+
+Last month, haddock users consumed 30+ billion tokens through our AI product. That is our AI workforce, running 24/7 for thousands of restaurants across Spain.
+
+None of it starts from clean data. Thousands of suppliers, no standards, documents that contradict each other, and an industry's economics buried in paper and spreadsheets. Extracting fields from a PDF is the easy part. The hard part is building AI that can interpret a chaotic business and knows when to ask instead of guess.
+
+The role
+
+You'll work on the AI behind Fina, our conversational agent, and the harness it runs in.
+
+Fina doesn't sit next to haddock, it runs on top of it. haddock is Fina's data infrastructure: purchases, suppliers, stock, sales, bank movements and P&L, all structured and connected, which is what lets Fina answer with real numbers instead of guesses. An owner asks "why did my food cost go up in October?" and gets an answer. Increasingly, they ask Fina to do the work: reconcile a movement, fix a product, import a supplier price list, chase an anomaly. Most of what Fina will become is still unbuilt, and you'll help decide what it becomes.
+
+You'll work across four areas:
+
+ Fina and agent systems (most of your time)
+ Build the harness. A model on its own is not a product. The tools it can call, the data it can read, the guardrails and the place where a human steps in are what turn it into something thousands of restaurants rely on every day.
+ Design the agent architecture: tools, skills, sub-agents and deterministic workflows, and the line between them.
+ Build agents that act and not only answer: permissions, confirmations, human-in-the-loop, and knowing when to stop and ask.
+ Make Fina proactive, so it surfaces problems before the owner asks.
+ Connect Fina to the tools restaurants already use, through integrations and MCP.
+ Balance latency, cost and accuracy in every conversation. A wrong answer about money costs more than a slow one.
+ Evals and observability
+ Own AI observability together with the rest of the team: monitor billions of traces and close the loop from production back to fixes. It's a shared responsibility and not a side job for one person.
+ Design and maintain our internal evals framework for multi-turn, tool-using agents: LLM judges, real-case datasets and annotation systems.
+ Maintain and improve, together with the team, the internal packages for evals, observability and annotation that every agent in the harness is built on. Improving them improves everything at once.
+ Document understanding and data foundations
+ Our OCR processes every invoice and delivery note a restaurant receives. Field-level accuracy, business edge cases, cost per document and latency are all on the table every day.
+ Product and format matching: turn the free text of thousands of suppliers into a clean catalogue a restaurant can run its inventory on.
+ Workflows for the most chaotic data you can imagine: a supplier catalogue in a photographed PDF, an undocumented POS export, ten years of history in a spreadsheet built by six people.
+ This is the layer that feeds the data infrastructure Fina relies on. If the data is wrong, the agent is wrong.
+ Research and customers
+ New models and techniques land every few weeks. You run the experiment, read the numbers and decide if it's worth it. This is part of the job.
+ You talk to customers to validate solutions and get feedback.
+
+The team
+
+You'd join a team of 6 AI Engineers. It's a small, very high talent-density group where you learn from the people next to you, get challenged on your ideas, and raise the bar for everyone else too. We review each other's experiments, argue over eval results, and share what works, so everyone ships better because of it.
+
+How We Work
+
+ Measure before optimizing, without letting analysis slow shipping. Evals first, then iterate.
+ Efficiency by default. One line of code has saved us thousands of dollars, minutes of latency, or unlocked a step change in accuracy. You keep cost in view as we scale.
+ AI-native building. You parallelize hypotheses with coding agents and build your own workflows to move faster.
+ Ownership, with a team behind you. Nobody hands you a defined project. You propose, create momentum and see it through to production, with five other AI Engineers to challenge and back you.
+
+What You Bring
+
+Must have
+
+ 3+ years of engineering experience, and 2+ years of hands-on GenAI. One very intense year of AI work also counts if it's backed by solid software or data science experience.
+ You've run an agent or workflow in production with at least 5,000 executions or conversations a month, and you were accountable for it. Experiments don't count.
+ You've shipped an agent with tool use, ideally one that takes actions with side effects, and you designed the guardrails around it.
+ You've used an eval system to measure and improve model performance, not a handful of test prompts and a good feeling.
+ You use AI dev tools daily (Claude Code, Cursor, Codex or similar) and follow new models and techniques closely.
+ You combine engineering rigor with product thinking, and can debug and improve end-to-end systems.
+ Fluent Spanish, comfortable English.
+
+Nice to have
+
+ Multi-agent systems and agent frameworks (we use Mastra)
+ Designing or working with MCPs
+ Memory and context engineering for long-running agents
+ Conversational evals and LLM-as-judge calibration
+ AI observability platforms such as Langfuse
+ Voice and realtime interfaces
+ Grounding agents over structured business data (text-to-SQL, semantic layers)
+ Multimodal LLMs for document understanding, RAG and vector databases
+
+Stack
+
+TypeScript, Python, Langfuse, PostHog, Google Cloud Platform, Mastra, Postgres, MongoDB and several AI providers.
+
+About Haddock
+
+haddock is the AI-powered back-office for restaurants. We started as a system of record (inventory, purchases, invoices, bank reconciliation, P&L) and turned it into the harness where our AI workforce lives. Owners see what they really pay for each product, where the margin goes and the moment a dish stops being profitable.
+
+Our mission is to empower millions of restaurateurs to level up their business. We're backed by Y Combinator and by JME, Decelera, Extension Fund, Wayra and Zone2Boost, and we're growing fast.
+
+What we offer
+
+ A fast-growing startup with product-market fit and real ambition
+ A modern office in Poblenou, Barcelona, with 2+ days a week in person and the rest remote
+ All the AI tooling you want to experiment with
+ Subsidized Urban Sports Club membership
+ Salary benefits via Playflow
+
+Hiring process (about two weeks)
+
+ Intro call with Enric, Head of AI (25 min)
+ Call with Pol, co-founder and CPO (25 min)
+ Technical interviews with Enric and another engineer (2 h), including an agent design case
+ Final call with Arnau, co-founder and CEO (25 min)

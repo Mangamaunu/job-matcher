@@ -1,0 +1,37 @@
+title: AI Lead
+company: Applus+ Laboratories
+location: Cerdanyola del Vallès, Spain
+workFormat: OFFICE
+grade: LEAD
+salary: null
+requiredSkills:
+  - Machine learning
+  - Generative AI
+  - LLM
+  - AI agents
+  - Python
+  - API development
+  - Automated testing
+  - Version control
+  - ML frameworks
+  - Model evaluation
+  - Data pipelines
+  - RAG
+  - Embeddings
+  - Vector search
+  - Structured outputs
+  - Tool calling
+  - Agent orchestration
+  - Cloud
+  - Containers
+  - CI/CD
+  - Monitoring
+  - MLOps
+  - LLMOps
+  - SQL
+niceToHaveSkills:
+  - Azure
+languages:
+  - language: English
+    level: professional
+relocation: null

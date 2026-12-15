@@ -1,0 +1,72 @@
+title: Senior LLM Engineer
+company: Multiverse Computing
+location: Barcelona
+workFormat: HYBRID
+grade: SENIOR
+salary: null
+requiredSkills:
+  - LLM training
+  - Post-training
+  - PyTorch
+  - Distributed training
+  - FSDP
+  - DeepSpeed
+  - Megatron-LM
+  - Slurm
+  - Kubernetes
+  - SFT
+  - DPO
+  - Reinforcement learning
+  - PPO
+  - GRPO
+  - Linear algebra
+  - Optimization
+  - Probability
+  - GPU fundamentals
+  - Mixed precision
+  - Profiling
+  - Ablation studies
+  - Experiment tracking
+niceToHaveSkills:
+  - Megatron Bridge
+  - NeMo RL
+  - NeMo Gym
+  - NeMo Curator
+  - verl
+  - TRL
+  - OpenRLHF
+  - vLLM
+  - SGLang
+  - Asynchronous RL
+  - Reward models
+  - Agentic environments
+  - Quantization
+  - Quantization-aware training
+  - GPTQ
+  - AWQ
+  - Pruning
+  - Distillation
+  - Tensor networks
+  - State-space models
+  - Mamba
+  - Linear attention
+  - Diffusion language models
+  - Vision-language-action models
+  - World models
+  - Robotics simulation
+  - Multimodal training
+  - ExecuTorch
+  - llama.cpp
+  - ONNX Runtime
+  - OpenVINO
+  - Triton
+  - CUDA
+  - Large-scale data processing
+  - Synthetic data generation
+  - lm-evaluation-harness
+  - lighteval
+  - NeMo Evaluator
+languages:
+  - language: English
+    level: fluent
+relocation: true

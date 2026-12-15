@@ -1,0 +1,61 @@
+# source: https://www.linkedin.com/jobs/view/4484821281/ | retrieved: 2026-12-14
+
+title: Staff AI Engineer (m/f/d)
+company: Siemens
+location: Barcelona, Catalonia, Spain
+workplace type: hybrid, full-time
+
+Staff AI Engineer
+
+We are building the next generation of intelligence in our complex multi-service environment that connects multiple systems, data sources, and workflows at scale achieving real-time intelligence for product transparency and vulnerability operations. As Staff AI Engineer, you own the AI functions end to end including what they must do, how they are evaluated and accepted, how they integrate, and which risks they introduce. In this role, you set technical direction, make evidence-based go/no-go decisions, and influence several teams, without direct reports, line management, or personnel responsibility.
+
+Challenges You Will Solve at Scale
+
+AI at enterprise scale: AI functions serve many product teams across a large portfolio of products, components, and vulnerabilities. Quality has to hold across all of them, not just in a pilot.
+Untrusted input, real consequences: Models consume advisories, package metadata, and third-party code, then propose changes to software that ships to customers.
+Accountable automation: Every AI-assisted decision must be measurable, auditable, cost-aware, and defensible to customers and regulators.
+Influence without authority: Capability teams, the AI technology provider, and the platform organization own their own roadmaps. You build alignment through evidence and technical credibility, not reporting lines.
+
+Key Responsibilities
+
+Specify: Write the use-case specification for each AI function, covering inputs, expected behavior, success criteria, failure modes, and human decision points. Agree with capability owners what is automated, assisted, or requires approval.
+Evaluate: Design and run the evaluation approach: golden datasets from our triage and remediation history, correctness and safety metrics, offline and online evaluation, and drift monitoring in production.
+Accept: Hold the acceptance gate at each stage (build or buy, pilot, limited and general availability) and make go/no-go decisions on evidence. Escalate unresolved disagreements through program governance.
+Architect: Define where models sit, how data flows, where humans stay in the loop, and what evidence is retained for audit. Review every integration design that touches AI functions.
+Secure: Own the AI threat model, define and test controls against prompt injection, data leakage, unsafe actions, and model supply-chain risk, and lead the response when an AI function misbehaves.
+Steer the provider: Act as the technical counterpart to the AI technology provider on quality requirements, evaluation obligations, model-change notification, and defect handling.
+Set engineering standards: Own the standard for AI use in the team’s own engineering, including approved tools, data handling, review of AI-generated code, provenance, licenses, and secrets.
+Lead technically: Guide and mentor the engineers working on AI functions and build evaluation skills across teams. The role carries no line-management responsibility.
+Stay hands-on: Build datasets, run evaluations, and review code wherever that resolves uncertainty.
+
+Required Skills
+
+Experience: 10+ years in software engineering, including several years shipping and operating LLM-based or other ML-based features in production.
+AI evaluation: Correctness and safety metrics, offline and online evaluation, drift monitoring, and launch decisions based on that evidence.
+Integration architecture: Designing and reviewing service integrations, data flows, human-in-the-loop points, and evidence retention.
+AI security: Threat modeling AI systems and controls against prompt injection, data exfiltration, and unsafe tool use.
+Vulnerability management: Working knowledge of advisories, CVEs, SBOMs, and remediation.
+Specification: Writing acceptance criteria that engineers and suppliers are held to.
+Hands-on coding: Production-quality code in Python, Go, Java, or Rust.
+Technical leadership: Leading technical work across teams without formal authority, mentoring engineers, and saying no on evidence when that is unwelcome.
+Communication: Explaining risk to executives and constraints to developers, with excellent written and spoken English.
+
+Nice to have
+
+Evaluating code-generating models (patch correctness, test-based validation, regression risk).
+Acting as the technical counterpart to an AI vendor or internal provider.
+Software composition analysis or secure development tooling.
+Familiarity with the EU Cyber Resilience Act and the EU AI Act.
+Building an evaluation capability from scratch.
+
+What do we offer?
+
+Hybrid work model that supports flexibility and a sustainable work–life balance.
+An environment where everyone can bring their whole self to work and feel a sense of belonging.
+A workplace that values curiosity and guarantees continuous learning, with development opportunities for both personal and professional growth.
+Share matching programs to become a shareholder of Siemens AG.
+A wide range of flexible benefits for you and your family to enjoy
+
+Did you know Siemens Spain has been recognized as one of LinkedIn’s Top Companies to work for in 2026? It’s more than just an award – it reflects a company where people grow, feel valued, and celebrate success together. Explore what your future at Siemens could look like!
+
+At Siemens, we value the diversity of our teams, promote equal opportunities, and foster an inclusive work environment. We welcome talent without distinction, respecting and supporting all forms of diversity. Our Equality Plan, in accordance with current legislation, ensures fair and transparent treatment, and reinforces our commitment to building an increasingly equitable and diverse workplace.

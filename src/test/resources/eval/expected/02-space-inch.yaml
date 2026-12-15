@@ -1,0 +1,61 @@
+title: AI Engineer (B2B)
+company: Space Inch
+location: EU
+workFormat: REMOTE
+grade: null
+salary:
+  min: 5100
+  max: 6800
+  currency: EUR
+  period: MONTH
+requiredSkills:
+  - Python
+  - FastAPI
+  - TypeScript
+  - Node.js
+  - NestJS
+  - REST
+  - GraphQL
+  - WebSocket
+  - SSE
+  - RAG
+  - pgvector
+  - OpenSearch
+  - Chunking
+  - Reranking
+  - Hybrid search
+  - Prompt templates
+  - Guardrails
+  - Structured logging
+  - Tracing
+  - Metrics
+  - LLM evaluation
+  - Langfuse
+  - A/B testing
+  - Data pipelines
+  - Schema validation
+  - PII handling
+  - MCP
+  - Agent frameworks
+niceToHaveSkills:
+  - vLLM
+  - TensorRT-LLM
+  - Quantization
+  - LoRA
+  - Retrieval evaluation
+  - Cross-encoder rerankers
+  - Token budgeting
+  - Prompt compression
+  - Docker
+  - Kubernetes
+  - CI/CD
+  - LiteLLM
+  - Caching
+  - S3
+  - Kafka
+  - Access control
+  - Secrets management
+  - Audit logging
+  - Red teaming
+languages: []
+relocation: null

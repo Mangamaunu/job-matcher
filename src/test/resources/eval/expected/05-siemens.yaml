@@ -1,0 +1,33 @@
+title: Staff AI Engineer
+company: Siemens
+location: Barcelona, Spain
+workFormat: HYBRID
+grade: LEAD
+salary: null
+requiredSkills:
+  - LLM
+  - Machine learning
+  - AI evaluation
+  - Drift monitoring
+  - Integration architecture
+  - Human-in-the-loop
+  - AI security
+  - Threat modeling
+  - Prompt injection
+  - Vulnerability management
+  - CVE
+  - SBOM
+  - Python
+  - Go
+  - Java
+  - Rust
+niceToHaveSkills:
+  - Code generation evaluation
+  - Software composition analysis
+  - Secure development tooling
+  - EU Cyber Resilience Act
+  - EU AI Act
+languages:
+  - language: English
+    level: excellent
+relocation: null

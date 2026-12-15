@@ -1,0 +1,29 @@
+title: AI Engineer / Machine Learning Engineer
+company: SmartAssets
+location: Barcelona, Spain
+workFormat: HYBRID
+grade: LEAD
+salary: null
+requiredSkills:
+  - Git
+  - Docker
+  - Container orchestration
+  - Python
+  - TensorFlow
+  - PyTorch
+  - scikit-learn
+  - Algorithms
+  - Data structures
+  - Model deployment
+  - Data science
+  - Statistical analysis
+niceToHaveSkills:
+  - GCP
+  - Front-end development
+  - Data engineering
+languages:
+  - language: English
+    level: null
+  - language: Spanish
+    level: null
+relocation: null

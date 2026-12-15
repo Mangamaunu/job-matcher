@@ -1,0 +1,69 @@
+# source: https://multiversecomputing.teamtailor.com/jobs/8657602-senior-llm-engineer | retrieved: 2026-12-13
+
+title: Senior LLM Engineer
+company: Multiverse Computing
+location: Barcelona
+workplace type: hybrid, full-time
+
+Multiverse is a European deep-tech unicorn. We have just closed our Series C, and we are the largest quantum software company in the EU. Founded in 2019, we were named by CB Insights one of the 100 most promising AI companies in the world in 2023 and 2025.
+Our mission is to make AI efficient, sovereign and accessible to everyone. Using quantum-inspired technology, we compress AI models so they are faster and cheaper to run without losing quality. Around that core we build a full offer: efficient models and inference, AI governance, and sovereign infrastructure, each tailored to what our clients need.
+We are 320 people across offices in Europe, the Americas and the Middle East. Our workforce is highly diverse, and we actively work to keep our culture inclusive. You’ll work alongside world-leading experts in AI, quantum and engineering, on real problems for real clients, in a company that moves fast and invests in its people.
+Come build what’s next with us.
+Job Overview
+We are looking for a Senior LLM Engineer to join our Research team. You will work across the full model lifecycle: data, distributed training, post-training, compression, evaluation and efficient inference. Our past work includes compressing and healing open-weight models, post-training with SFT, RL and distillation, multimodal training, knowledge editing, and building our own family of models. Priorities change quickly in research, so we value strong fundamentals over narrow specialisation. When it makes sense, we publish papers and release models and code.
+
+As an LLM Engineer, you will
+
+- Train and post-train LLMs and multimodal models on multi-node GPU clusters using SFT, preference optimisation, RL (e.g. GRPO), and on-policy and offline distillation.
+- Design compression techniques (quantization, pruning, quantization-aware training, quantum-inspired tensor-network methods) and healing recipes that recover the quality of compressed models.
+- Build RL environments, reward functions and verifiers for reasoning, coding and agentic tasks, and extend RL methods to world models and Physical AI.
+- Research and prototype post-transformer and hybrid architectures (state-space models, linear attention, MoE), from small-scale ablations to scaling recipes.
+- Build data pipelines for curation, filtering, deduplication and large-scale synthetic data generation.
+- Design rigorous ablations and evaluations on current benchmark suites (reasoning, coding, long-context, instruction following, agentic) as well as internal evals.
+- Port and optimise models for inference on various accelerators and edge chips, profiling latency, memory and throughput.
+- Write up experiments and results as internal reports and, where relevant, papers and open-source releases.
+- Review code, mentor teammates, and follow and bring in the latest research.
+
+Required Qualifications
+
+- Master’s or PhD in Computer Science, AI, Mathematics, Physics or a related field, or equivalent industry experience.
+- Senior: 4+ years of hands-on experience training or post-training transformer models.
+- Strong PyTorch. You are comfortable working below library level: model code, custom losses, parallelism configuration.
+- Experience with distributed training (FSDP, DeepSpeed or Megatron-LM; data, tensor, pipeline and expert parallelism) on multi-node clusters with Slurm/K8s.
+- Hands-on post-training experience: SFT, DPO, and at least one RL method (PPO, GRPO or similar).
+- Solid mathematical foundations in linear algebra, optimisation and probability, and an understanding of training dynamics.
+- Good understanding of GPU fundamentals: memory hierarchy, mixed precision, profiling, throughput.
+- Rigorous experimental practice: ablation design, reproducibility, experiment tracking, noise-aware evaluation.
+- Strong debugging and communication skills. Fluent English.
+
+Preferred Qualifications
+We don’t expect anyone to have all of these. Our research covers many areas and nobody on the team is an expert in all of them. If you have deep experience in some and none in others, we still want to hear from you.
+
+- Experience with the NVIDIA stack (Megatron-LM, Megatron Bridge, NeMo RL, NeMo Gym, NeMo Curator) or similar frameworks (verl, TRL, OpenRLHF).
+- RL infrastructure: rollout engines (vLLM, SGLang), asynchronous RL, reward model and verifier design, agentic environments.
+- Model compression: post-training quantization and QAT (GPTQ, AWQ, FP8/FP4), pruning, distillation, low-rank or tensor-network methods.
+- Post-transformer architectures: SSMs/Mamba, linear attention, hybrid models, diffusion LMs.
+- Physical AI: vision-language-action models, world models (e.g. JEPA-style or video world models), robotics simulation.
+- Multimodal model training (vision-language, audio).
+- Inference on alternative hardware: ExecuTorch, llama.cpp, ONNX Runtime, OpenVINO, vendor NPU SDKs, custom kernels (Triton, CUDA).
+- Large-scale data processing and synthetic data generation.
+- Evaluation tooling (lm-evaluation-harness, lighteval, NeMo Evaluator) and familiarity with Artificial Analysis.
+- Publications at top venues (NeurIPS, ICML, ICLR, ACL, etc.), notable open-source contributions, or models released on Hugging Face.
+- Fluency in Spanish.
+
+Perks and Benefits
+- Indefinite contract.
+- Equal pay guaranteed.
+- Variable performance bonus.
+- Signing bonus.
+- We offer work visa sponsorship (If applicable).
+- Relocation package (if applicable).
+- Private health insurance.
+- Eligibility for educational budget according to internal policy.
+- Hybrid opportunity.
+- Flexible working hours.
+- Language classes and discounted lunch options.
+- Career plan. Opportunity to learn and teach.
+- A high-performance, collaborative environment, operating at pace on cutting-edge technologies.
+
+As an equal opportunity employer, Multiverse Computing is committed to building an inclusive workplace. The company welcomes people from all different backgrounds, including age, citizenship, ethnic and racial origins, gender identities, individuals with disabilities, marital status, religions and ideologies, and sexual orientations to apply.

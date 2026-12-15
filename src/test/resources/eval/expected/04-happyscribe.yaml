@@ -1,0 +1,22 @@
+title: AI Engineer
+company: HappyScribe
+location: Barcelona, Spain
+workFormat: HYBRID
+grade: null
+salary: null
+requiredSkills:
+  - LLM
+  - Prompt engineering
+  - RAG
+  - LLM evaluation
+niceToHaveSkills:
+  - B2B SaaS
+  - LLM routing
+  - Embeddings
+  - Reranking
+  - Hybrid search
+  - Speech recognition
+  - Diarization
+  - Real-time audio processing
+languages: []
+relocation: null

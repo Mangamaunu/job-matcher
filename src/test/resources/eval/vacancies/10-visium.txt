@@ -1,0 +1,48 @@
+# source: https://www.linkedin.com/jobs/view/4491795823/ | retrieved: 2026-12-14
+
+title: Principal AI Engineer
+company: Visium
+location: Barcelona, Catalonia, Spain
+workplace type: hybrid, full-time
+
+As a Principal AI Engineer, you are the technical authority on our most complex AI engagements. You own the architecture of production AI systems end to end, from the first scoping conversation to systems running and monitored at the client. You set the technical direction for several delivery teams at once, decide where the hard trade-offs fall, and build the reference architectures and standards the rest of AI Engineering reuses.
+
+You stay hands-on where it matters: you prototype the risky parts yourself, review the critical code, and step in when a system needs to be rescued. You also lead and grow engineers, and you are the person clients and Visium leadership trust to say what is technically possible, what it will cost and what it will take to run it.
+
+What You Will Do
+
+Define the target architecture for enterprise AI systems: GenAI and LLM-based applications, AI agents, retrieval, ML pipelines, deployment, evaluation and monitoring
+Make and defend the key technical decisions on each engagement: build vs buy vs partner, model and platform choices, security, cost and scalability
+Set technical direction across several delivery teams, unblock them, and protect quality so that what we build reaches production and keeps running
+Stay hands-on: prototype the riskiest components, review critical code and set the engineering bar for testing, MLOps and LLMOps
+Lead, mentor and develop senior and staff engineers, and take part in hiring and holding the hiring bar
+Turn complex client problems into clear technical roadmaps, and explain trade-offs to technical and executive stakeholders
+Build reusable assets for the practice: reference architectures, accelerators, evaluation frameworks and engineering standards
+Contribute the technical scope, architecture and effort estimates to proposals, and spot follow-on work on the engagements you lead
+
+Requirements
+
+What we are looking for
+
+Around 6+ years in machine learning, AI or software engineering, with several years setting technical direction for teams
+A track record of designing and running AI systems in production at enterprise scale, not only proofs of concept
+Deep, hands-on expertise across modern AI engineering: applied ML, GenAI and LLM-based applications, RAG, AI agents, evaluation, MLOps and LLMOps, model deployment and monitoring
+Strong software engineering in Python, and experience with cloud platforms (Azure, AWS or GCP) and data and AI platforms such as Databricks or Snowflake
+Experience leading and mentoring engineers, and raising the technical bar of a team
+The ability to explain architecture and trade-offs clearly to engineers, client stakeholders and executives
+Experience in consulting or another client-facing setting is a strong plus. Contributing to proposals or account growth is a plus, not a requirement
+Experience working in the life science or pharmaceuticals domain a plus
+Fluent English. French and/or German are a plus
+
+Benefits
+
+What we offer
+
+A yearly education budget to steep your learning curve
+A yearly sport budget because a fit body leads to a fit mind
+A position that enables you to have an impact on 1'000s of people
+An international, knowledgeable, and passionate team with a strong collaborative mindset
+Opportunity to join a talented and experienced company with proven traction in its journey
+An open and transparent culture
+
+Check our LinkedIn and Instagram to learn more about us & don't hesitate to contact us if you have any questions.

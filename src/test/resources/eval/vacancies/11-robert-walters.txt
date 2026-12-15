@@ -1,0 +1,53 @@
+# source: https://www.linkedin.com/jobs/view/4492938358/ | retrieved: 2026-12-14
+
+title: AI Engineer (AI Application Development and Deployment)
+company: Robert Walters
+location: Barcelona, Catalonia, Spain
+workplace type: full-time
+salary: 45k-55k per year
+
+We are seeking an experienced AI Engineer to develop and deploy AI applications on advanced hardware. Join our innovative team to optimize AI models, work with frameworks like PyTorch and TensorFlow, and solve complex technical challenges. With 4+ years of experience, strong problem-solving skills, and a passion for AI, you'll thrive in our collaborative environment. Enjoy a hybrid work setup in Barcelona, competitive compensation, and opportunities for growth. Job Title: AI Engineer - AI Application Development and Deployment
+Location: Barcelona, Spain (4 days in-office, 1 day WFH)About Us:
+Cutting-edge technology company developing tools and frameworks that enable clients to deploy AI applications on advanced hardware. If you're passionate about artificial intelligence and want to work on groundbreaking technology, join our team and take on exciting challenges with us.
+
+Key Responsibilities:
+
+Develop and deploy AI-based applications on advanced hardware platforms.
+Analyze AI model performance and optimize for multicore techniques.
+Work with leading AI frameworks such as PyTorch and TensorFlow.
+Solve complex technical problems with a keen eye for detail.
+
+Requirements:
+
+Proven experience (4+ years) in AI application development and deployment.
+Strong knowledge of AI model performance analysis and multicore optimization techniques.
+Hands-on experience with AI frameworks like PyTorch, TensorFlow, etc.
+Excellent problem-solving skills and attention to detail.
+Proficiency in English (C1 level or higher).
+Bachelor's, Master's, or PhD in a relevant field.
+
+Desired Skills & Experience:
+
+While not mandatory, experience in the following areas will be highly valued:
+ONNX Runtime (ONNX-RT).
+CUDA/ROCm programming.
+AI compilers (e.g., OpenXLA, TVM, IREE).
+Advanced TensorFlow expertise.
+AI deployment frameworks (e.g., vLLM, SGLang, Triton, DeepSpeed).
+TensorRT for inference optimization.
+Model accuracy tracking methodologies.
+C++ programming experience.
+Interoperability between C/C++ and Python.
+CI/CD pipelines for software development.
+Assembly language or bare-metal programming.
+Software profiling and architecture-based optimization techniques.
+
+Why Join Us?
+
+We offer more than just a job - we provide an opportunity to grow your career while working on transformative technology:
+Be part of one of Europe's most innovative tech companies.
+Accelerated professional development opportunities.
+Flexible hybrid work setup: 4 days per week in our Barcelona city center office + 1 day remote.
+Competitive compensation package tailored to your expertise.
+A collaborative environment that values ownership, innovation, and clear thinking.
+If you're ready to make an impact in the world of AI acceleration and thrive in a fast-paced, growth-oriented environment, we'd love to hear from you!

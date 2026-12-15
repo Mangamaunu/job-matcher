@@ -1,0 +1,26 @@
+title: Senior AI Engineer
+company: Lexroom
+location: Barcelona, Spain
+workFormat: HYBRID
+grade: SENIOR
+salary:
+  min: 70000
+  max: 100000
+  currency: EUR
+  period: YEAR
+requiredSkills:
+  - ML pipelines
+  - Python
+  - LLM
+  - Deep learning
+  - Full-text search
+  - Vector databases
+  - Retrieval systems
+niceToHaveSkills:
+  - MLOps
+  - Model deployment
+  - LLM pre-training
+languages:
+  - language: English
+    level: fluent
+relocation: null
