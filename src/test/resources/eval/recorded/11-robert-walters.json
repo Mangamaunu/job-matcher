@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"Robert Walters\",\"grade\":\"MIDDLE\",\"languages\":[{\"language\":\"English\",\"level\":\"C1\"}],\"location\":\"Barcelona, Spain\",\"niceToHaveSkills\":[\"ONNX Runtime\",\"CUDA\",\"ROCm\",\"AI compilers\",\"OpenXLA\",\"TVM\",\"IREE\",\"vLLM\",\"SGLang\",\"Triton\",\"DeepSpeed\",\"TensorRT\",\"Model accuracy tracking\",\"C++\",\"C/C++ and Python interoperability\",\"CI/CD\",\"Assembly\",\"Bare-metal programming\",\"Software profiling\",\"Architecture-based optimization\"],\"requiredSkills\":[\"AI application development\",\"AI application deployment\",\"AI model performance analysis\",\"Multicore optimization\",\"PyTorch\",\"TensorFlow\"],\"salary\":{\"currency\":\"EUR\",\"max\":55000,\"min\":45000,\"period\":\"YEAR\"},\"title\":\"AI Engineer (AI Application Development and Deployment)\",\"workFormat\":\"HYBRID\"}" ]
+}

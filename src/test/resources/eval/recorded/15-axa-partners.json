@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"AXA Partners\",\"grade\":\"LEAD\",\"languages\":[{\"language\":\"English\",\"level\":\"fluent\"}],\"location\":\"Barcelona, Spain\",\"niceToHaveSkills\":[],\"requiredSkills\":[\"Generative AI\",\"LLMs\",\"RAG\",\"guardrails\",\"prompt engineering\",\"LLM evaluation\",\"Azure AI services\",\"CI/CD\",\"automated testing\",\"observability\",\"software architecture\",\"enterprise architecture\",\"cybersecurity\",\"data privacy\",\"ITIL\",\"TOGAF\",\"ISO\",\"GDPR\"],\"title\":\"Generative AI Tech Lead\",\"workFormat\":\"OFFICE\"}" ]
+}

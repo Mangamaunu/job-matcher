@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"Applus+ Laboratories\",\"grade\":\"LEAD\",\"languages\":[{\"language\":\"English\",\"level\":\"professional\"}],\"location\":\"Cerdanyola del Vallès, Catalonia, Spain\",\"niceToHaveSkills\":[\"Azure\",\"Postgraduate specialisation in AI or machine learning\"],\"requiredSkills\":[\"Python\",\"Software engineering\",\"API development\",\"Automated testing\",\"Version control\",\"Code review\",\"Machine learning\",\"Generative AI\",\"LLM applications\",\"Intelligent agents\",\"ML frameworks\",\"Model evaluation\",\"Data pipelines\",\"RAG\",\"Embeddings\",\"Vector search\",\"Structured outputs\",\"Tool calling\",\"Agent orchestration\",\"Cloud\",\"Containers\",\"CI/CD\",\"Monitoring\",\"MLOps\",\"LLMOps\",\"SQL\",\"Enterprise APIs\"],\"title\":\"AI Lead\",\"workFormat\":\"OFFICE\"}" ]
+}

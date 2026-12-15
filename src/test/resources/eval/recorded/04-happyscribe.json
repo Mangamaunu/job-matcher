@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"HappyScribe\",\"languages\":[{\"language\":\"English\",\"level\":\"fluent\"}],\"niceToHaveSkills\":[\"B2B SaaS\",\"multi-provider LLM systems\",\"LLM routing\",\"cost optimization\",\"embeddings\",\"reranking\",\"hybrid search\",\"speech AI\",\"audio AI\",\"transcription\",\"diarization\",\"real-time processing\"],\"requiredSkills\":[\"LLM\",\"prompt engineering\",\"RAG\",\"evaluation frameworks\"],\"title\":\"AI Engineer\",\"workFormat\":\"HYBRID\"}" ]
+}

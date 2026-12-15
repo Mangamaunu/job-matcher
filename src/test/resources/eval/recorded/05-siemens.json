@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"Siemens\",\"grade\":\"LEAD\",\"languages\":[{\"language\":\"English\",\"level\":\"excellent written and spoken\"}],\"location\":\"Barcelona, Spain\",\"niceToHaveSkills\":[\"Evaluating code-generating models\",\"AI vendor management\",\"Software composition analysis\",\"Secure development tooling\",\"EU Cyber Resilience Act\",\"EU AI Act\",\"Building evaluation capability from scratch\"],\"requiredSkills\":[\"LLM-based features in production\",\"ML-based features in production\",\"AI evaluation\",\"Drift monitoring\",\"Integration architecture\",\"AI security\",\"Threat modeling\",\"Prompt injection mitigation\",\"Vulnerability management\",\"CVEs\",\"SBOM\",\"Writing acceptance criteria\",\"Python\",\"Go\",\"Java\",\"Rust\"],\"title\":\"Staff AI Engineer\",\"workFormat\":\"HYBRID\"}" ]
+}

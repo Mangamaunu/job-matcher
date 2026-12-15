@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"haddock (YC W22)\",\"languages\":[{\"language\":\"Spanish\",\"level\":\"fluent\"},{\"language\":\"English\",\"level\":\"comfortable\"}],\"location\":\"Barcelona, Spain\",\"niceToHaveSkills\":[\"Multi-agent systems\",\"Agent frameworks\",\"Mastra\",\"MCP\",\"Memory engineering\",\"Context engineering\",\"Conversational evals\",\"LLM-as-judge calibration\",\"AI observability\",\"Langfuse\",\"Voice interfaces\",\"Realtime interfaces\",\"Text-to-SQL\",\"Semantic layers\",\"Multimodal LLMs\",\"Document understanding\",\"RAG\",\"Vector databases\"],\"requiredSkills\":[\"GenAI\",\"AI agents\",\"Tool use\",\"Guardrails\",\"LLM evaluation\",\"AI dev tools\",\"Claude Code\",\"Cursor\",\"Codex\"],\"title\":\"AI Engineer\",\"workFormat\":\"HYBRID\"}" ]
+}

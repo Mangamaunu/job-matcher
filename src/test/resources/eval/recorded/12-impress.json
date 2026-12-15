@@ -1,0 +1,5 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedOn" : "2026-12-15",
+  "answers" : [ "{\"company\":\"Impress\",\"languages\":[{\"language\":\"English\",\"level\":\"fluent\"},{\"language\":\"Spanish\"}],\"location\":\"Barcelona, Spain\",\"niceToHaveSkills\":[\"Internal developer platforms\",\"Developer tooling\",\"Model routing\",\"Token cost control\",\"LLM observability\",\"Open-source contributions\"],\"requiredSkills\":[\"Python\",\"TypeScript\",\"Go\",\"LLMs\",\"Coding agents\",\"Claude Code\",\"Tool use\",\"MCP\",\"Prompts and skills as code\",\"LLM evaluation\",\"Containers\",\"Kubernetes\",\"CI/CD\",\"GitHub Actions\",\"Git workflows\",\"Reliability\",\"Security\",\"Observability\"],\"title\":\"Agentic Engineer\",\"workFormat\":\"HYBRID\"}" ]
+}
