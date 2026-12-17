@@ -80,9 +80,9 @@ class ParserExperimentsTest {
 
 		results.writeFieldReports(records);
 		results.writeSummary(ExperimentSummary.from(records, cases));
+		boolean dirty = !Objects.requireNonNullElse(git("status", "--porcelain", "--untracked-files=no"), "").isEmpty();
 		results.writeRunInfo(new RunInfo(chatModel.getDefaultOptions().getModel(), start,
-				Duration.between(start, LocalDateTime.now()), git("rev-parse", "HEAD"),
-				!Objects.requireNonNullElse(git("status", "--porcelain"), "").isEmpty(), RunInfo.command(settings),
+				Duration.between(start, LocalDateTime.now()), git("rev-parse", "HEAD"), dirty, RunInfo.command(settings),
 				records));
 		System.out.println("Results written to " + results.folder().toAbsolutePath());
 		assertThat(records).hasSize(parses);

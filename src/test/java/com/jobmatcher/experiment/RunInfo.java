@@ -17,7 +17,8 @@ import java.util.Map;
  * @param start when the run started
  * @param duration how long the run took
  * @param commit the git commit the run was made on, or {@code null} if git couldn't tell
- * @param dirty whether the working tree had uncommitted changes, so that the commit doesn't describe the code exactly
+ * @param dirty whether tracked files had uncommitted changes, so that the commit doesn't describe the code exactly;
+ *     untracked files, such as notes, don't count
  * @param command the command that starts the same run again
  * @param records the parses of the run, the retried ones in place of their failures
  */
