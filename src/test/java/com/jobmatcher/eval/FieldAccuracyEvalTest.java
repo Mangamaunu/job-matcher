@@ -3,6 +3,7 @@ package com.jobmatcher.eval;
 import com.jobmatcher.eval.EvalDataset.EvalCase;
 import com.jobmatcher.eval.RecordedAnswers.ReplayingChatModel;
 import com.jobmatcher.testsupport.TestPrompts;
+import com.jobmatcher.vacancy.StructuredOutputMode;
 import com.jobmatcher.vacancy.VacancyParser;
 import jakarta.validation.Validation;
 import jakarta.validation.ValidatorFactory;
@@ -38,7 +39,7 @@ class FieldAccuracyEvalTest {
 				RecordedAnswers recording = Objects.requireNonNull(RecordedAnswers.load(evalCase.name()));
 				ReplayingChatModel model = recording.replay();
 				VacancyParser parser = new VacancyParser(ChatClient.builder(model), TestPrompts.load(),
-						validatorFactory.getValidator());
+						validatorFactory.getValidator(), StructuredOutputMode.NATIVE);
 				try {
 					return parser.parse(evalCase.text());
 				}

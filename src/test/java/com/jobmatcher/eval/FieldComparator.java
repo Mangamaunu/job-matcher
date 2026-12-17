@@ -71,7 +71,7 @@ public final class FieldComparator {
 	 * As {@link #normalizeText}, but every character other than letters, digits, {@code +} and {@code #} is removed:
 	 * "Node.js", "NodeJS" and "node js" are equal, while "C++" and "C#" stay apart from "C".
 	 */
-	static String normalizeName(String value) {
+	public static String normalizeName(String value) {
 		String result = Normalizer.normalize(value, Normalizer.Form.NFKC).toLowerCase(Locale.ROOT);
 		return NOT_PART_OF_NAME.matcher(result).replaceAll("");
 	}

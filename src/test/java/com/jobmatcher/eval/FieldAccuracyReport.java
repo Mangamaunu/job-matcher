@@ -155,7 +155,8 @@ public final class FieldAccuracyReport {
 		return sets.stream().mapToDouble(value).average().orElse(0);
 	}
 
-	private static String fieldName(Field field) {
+	/** The field's name as in {@code Vacancy}, e.g. {@code salaryMin}. */
+	public static String fieldName(Field field) {
 		String[] words = field.name().toLowerCase(Locale.ROOT).split("_");
 		StringBuilder name = new StringBuilder(words[0]);
 		for (int i = 1; i < words.length; i++) {
@@ -164,7 +165,8 @@ public final class FieldAccuracyReport {
 		return name.toString();
 	}
 
-	private static String percent(double value) {
+	/** A share as a percentage with one decimal, e.g. {@code 89.0%}. */
+	public static String percent(double value) {
 		return String.format(Locale.ROOT, "%.1f%%", value * 100);
 	}
 

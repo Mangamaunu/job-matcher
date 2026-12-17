@@ -2,6 +2,7 @@ package com.jobmatcher.eval;
 
 import com.jobmatcher.eval.RecordedAnswers.RecordingChatModel;
 import com.jobmatcher.prompt.Prompts;
+import com.jobmatcher.vacancy.StructuredOutputMode;
 import com.jobmatcher.vacancy.VacancyParser;
 import jakarta.validation.Validator;
 import org.junit.jupiter.api.Tag;
@@ -47,7 +48,8 @@ class LiveFieldAccuracyEvalTest {
 
 		FieldAccuracyReport report = FieldAccuracyEval.run(cases, evalCase -> {
 			RecordingChatModel model = new RecordingChatModel(chatModel);
-			VacancyParser parser = new VacancyParser(ChatClient.builder(model), prompts, validator);
+			VacancyParser parser = new VacancyParser(ChatClient.builder(model), prompts, validator,
+					StructuredOutputMode.NATIVE);
 			try {
 				return parser.parse(evalCase.text());
 			}

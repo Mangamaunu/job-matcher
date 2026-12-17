@@ -1,0 +1,47 @@
+title: Senior ML Platform Engineer (GenAI Platform)
+company: Preply
+location: Barcelona
+workFormat: HYBRID
+grade: SENIOR
+salary: null
+requiredSkills:
+  - Backend development
+  - ML infrastructure
+  - Python
+  - APIs
+  - SDKs
+  - GenAI systems
+  - Vector retrieval
+  - LLM provider APIs
+  - Agentic AI
+  - Distributed systems
+  - High availability
+  - Concurrency
+  - Caching
+  - Rate limiting
+  - Cloud
+  - Distributed tracing
+  - Telemetry
+  - SLOs
+  - Incident response
+niceToHaveSkills:
+  - AWS
+  - AI gateways
+  - Model serving
+  - LLM evaluation
+  - Prompt management
+  - Vector databases
+  - GenAI observability
+  - Metaflow
+  - Databricks
+  - AWS SageMaker
+  - Open-source LLM hosting
+  - GPU optimization
+  - Autoscaling
+  - Infrastructure cost optimization
+  - Agentic workflows
+  - Multi-agent frameworks
+languages:
+  - language: English
+    level: C1
+relocation: true

@@ -14,9 +14,10 @@ import java.util.Map;
  * answer's text is kept, and a conversion failure becomes a {@link RawAnswer} instead of an exception, so the caller
  * can send the answer back to the model for correction.
  * <p>
- * The schema has its {@code $defs} written out in place of every {@code $ref}: Anthropic native structured output
- * rejects the {@code $ref}s Spring AI generates for types used more than once ("Reference to non-existent
- * definition"). Recursive types are not supported.
+ * The schema has its {@code $defs} written out in place of every {@code $ref}. Spring AI puts a type used more than
+ * once in {@code $defs} and refers to it with {@code $ref}, but {@code AnthropicChatOptions.Builder.outputSchema}
+ * drops {@code $defs} when it passes the schema on, so Anthropic rejects the request with "Reference to non-existent
+ * definition". Recursive types are not supported.
  *
  * @param <T> the requested type
  */

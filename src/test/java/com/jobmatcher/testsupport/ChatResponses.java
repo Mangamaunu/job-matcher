@@ -2,6 +2,8 @@ package com.jobmatcher.testsupport;
 
 import org.springframework.ai.anthropic.AnthropicChatOptions;
 import org.springframework.ai.chat.messages.AssistantMessage;
+import org.springframework.ai.chat.metadata.ChatResponseMetadata;
+import org.springframework.ai.chat.metadata.DefaultUsage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
@@ -33,6 +35,12 @@ public final class ChatResponses {
 	/** A final answer whose text is {@code text}, typically the JSON the structured output is read from. */
 	public static ChatResponse text(String text) {
 		return new ChatResponse(List.of(new Generation(new AssistantMessage(text))));
+	}
+
+	/** A final answer whose text is {@code text}, with the token usage the provider reports for it. */
+	public static ChatResponse text(String text, int inputTokens, int outputTokens) {
+		return new ChatResponse(List.of(new Generation(new AssistantMessage(text))),
+				ChatResponseMetadata.builder().usage(new DefaultUsage(inputTokens, outputTokens)).build());
 	}
 
 	/** An answer in which the model asks for the given tool calls instead of answering. */

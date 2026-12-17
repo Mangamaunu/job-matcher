@@ -1,0 +1,29 @@
+title: Software Engineer II - AI Observability
+company: Elastic
+location: Spain
+workFormat: REMOTE
+grade: MIDDLE
+salary:
+  min: 55800
+  max: 88300
+  currency: EUR
+  period: null
+requiredSkills:
+  - TypeScript
+  - React
+  - Node.js
+  - LLM systems
+  - Agent orchestration
+  - Tool use
+  - Retrieval
+  - Context management
+  - AI-assisted development
+niceToHaveSkills:
+  - Agentic execution
+  - LLM evaluation
+  - MCP
+  - Observability
+  - Elasticsearch
+  - Open source
+languages: []
+relocation: null

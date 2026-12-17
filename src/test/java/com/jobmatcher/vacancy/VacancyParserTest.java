@@ -24,6 +24,7 @@ import static com.jobmatcher.testsupport.ChatResponses.mockChatModel;
 import static com.jobmatcher.testsupport.ChatResponses.text;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -41,6 +42,9 @@ class VacancyParserTest {
 	private static final String BLANK_TITLE = """
 			{"title":"","company":"Acme","workFormat":"REMOTE",
 			 "requiredSkills":["Java"],"niceToHaveSkills":[],"languages":[]}""";
+
+	/** Cut off in the middle, so it can't be read as JSON. */
+	private static final String MALFORMED = "{\"title\": \"Senior Java";
 
 	private static ValidatorFactory validatorFactory;
 
@@ -61,7 +65,7 @@ class VacancyParserTest {
 	@BeforeEach
 	void createParser() {
 		model = mockChatModel();
-		parser = new VacancyParser(ChatClient.builder(model), TestPrompts.load(), validatorFactory.getValidator());
+		parser = parser(StructuredOutputMode.NATIVE, TestPrompts.load().vacancyParseSystem());
 	}
 
 	@Test
@@ -102,7 +106,7 @@ class VacancyParserTest {
 
 	@Test
 	void retriesMalformedJsonAsValidationFailure() {
-		when(model.call(any(Prompt.class))).thenReturn(text("{\"title\": \"Senior Java"), text(VALID));
+		when(model.call(any(Prompt.class))).thenReturn(text(MALFORMED), text(VALID));
 
 		Vacancy vacancy = parser.parse(VACANCY_TEXT);
 
@@ -131,6 +135,89 @@ class VacancyParserTest {
 			assertThat(prompt.getInstructions()).extracting(Message::getText)
 				.noneSatisfy(text -> assertThat(text).contains("$schema"));
 		});
+	}
+
+	/**
+	 * Without native structured output the schema reaches the model only as text: Spring AI appends the converter's
+	 * format instructions to the last user message, on the retry too, and the request carries no output schema.
+	 */
+	@Test
+	void sendsSchemaAsInstructionsInPromptMode() {
+		parser = parser(StructuredOutputMode.PROMPT, TestPrompts.load().vacancyParseSystem());
+		when(model.call(any(Prompt.class))).thenReturn(text(BLANK_TITLE), text(VALID));
+		String format = new RawAnswerConverter<>(Vacancy.class).getFormat();
+
+		parser.parse(VACANCY_TEXT);
+
+		assertThat(prompts()).allSatisfy(prompt -> {
+			assertThat(prompt.getOptions()).isInstanceOfSatisfying(StructuredOutputChatOptions.class,
+					options -> assertThat(options.getOutputSchema()).isNull());
+			assertThat(prompt.getInstructions().getLast().getText()).contains(format.strip());
+		});
+	}
+
+	@Test
+	void sendsGivenSystemPromptOnEveryAttempt() {
+		parser = parser(StructuredOutputMode.NATIVE, "Custom system prompt.");
+		when(model.call(any(Prompt.class))).thenReturn(text(BLANK_TITLE), text(VALID));
+
+		parser.parse(VACANCY_TEXT);
+
+		assertThat(prompts()).allSatisfy(prompt -> assertThat(prompt.getSystemMessage().getText())
+			.isEqualTo("Custom system prompt."));
+	}
+
+	@Test
+	void reportsSingleValidAttempt() {
+		when(model.call(any(Prompt.class))).thenReturn(text(VALID));
+
+		ParseReport report = parser.parseWithReport(VACANCY_TEXT);
+
+		assertThat(report.vacancy()).isNotNull();
+		assertThat(report.attempts()).containsExactly(new Attempt(1, AttemptResult.VALID, List.of()));
+	}
+
+	@Test
+	void reportsUnreadableAnswerFixedOnSecondAttempt() {
+		when(model.call(any(Prompt.class))).thenReturn(text(MALFORMED), text(VALID));
+
+		ParseReport report = parser.parseWithReport(VACANCY_TEXT);
+
+		assertThat(report.vacancy()).isNotNull();
+		assertThat(report.attempts()).extracting(Attempt::number, Attempt::result)
+			.containsExactly(tuple(1, AttemptResult.UNREADABLE), tuple(2, AttemptResult.VALID));
+		assertThat(report.attempts().getFirst().errors()).singleElement()
+			.asString()
+			.startsWith("(response): could not be read as the requested JSON object");
+		assertThat(report.attempts().getLast().errors()).isEmpty();
+	}
+
+	@Test
+	void reportsUnreadableAnswerTwiceWithoutVacancy() {
+		when(model.call(any(Prompt.class))).thenReturn(text(MALFORMED), text(MALFORMED));
+
+		ParseReport report = parser.parseWithReport(VACANCY_TEXT);
+
+		assertThat(report.vacancy()).isNull();
+		assertThat(report.attempts()).extracting(Attempt::result)
+			.containsExactly(AttemptResult.UNREADABLE, AttemptResult.UNREADABLE);
+	}
+
+	@Test
+	void reportsInvalidAnswerTwiceWithoutVacancy() {
+		when(model.call(any(Prompt.class))).thenReturn(text(BLANK_TITLE), text(BLANK_TITLE));
+
+		ParseReport report = parser.parseWithReport(VACANCY_TEXT);
+
+		assertThat(report.vacancy()).isNull();
+		assertThat(report.attempts()).containsExactly(
+				new Attempt(1, AttemptResult.INVALID, List.of("title: must not be blank")),
+				new Attempt(2, AttemptResult.INVALID, List.of("title: must not be blank")));
+	}
+
+	private VacancyParser parser(StructuredOutputMode mode, String systemPrompt) {
+		return new VacancyParser(ChatClient.builder(model), TestPrompts.load(), validatorFactory.getValidator(), mode,
+				systemPrompt);
 	}
 
 	private List<Prompt> prompts() {
