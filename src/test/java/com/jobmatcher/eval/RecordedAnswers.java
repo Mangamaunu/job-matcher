@@ -2,6 +2,7 @@ package com.jobmatcher.eval;
 
 import org.jspecify.annotations.Nullable;
 import org.springframework.ai.anthropic.AnthropicChatOptions;
+import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.ChatOptions;
@@ -103,12 +104,12 @@ public record RecordedAnswers(String model, String recordedOn, List<String> answ
 		}
 	}
 
-	/** Passes calls to a real model and keeps the text of each answer. */
+	/** Passes calls to a real model and keeps the text, token usage and duration of each answer. */
 	public static final class RecordingChatModel implements ChatModel {
 
 		private final ChatModel delegate;
 
-		private final List<String> answers = new ArrayList<>();
+		private final List<Call> calls = new ArrayList<>();
 
 		private String model = "unknown";
 
@@ -118,8 +119,12 @@ public record RecordedAnswers(String model, String recordedOn, List<String> answ
 
 		@Override
 		public ChatResponse call(Prompt prompt) {
+			long start = System.nanoTime();
 			ChatResponse response = delegate.call(prompt);
-			answers.add(response.getResult() != null ? response.getResult().getOutput().getText() : "");
+			long durationMs = (System.nanoTime() - start) / 1_000_000;
+			Usage usage = response.getMetadata().getUsage();
+			calls.add(new Call(response.getResult() != null ? response.getResult().getOutput().getText() : "",
+					orZero(usage.getPromptTokens()), orZero(usage.getCompletionTokens()), durationMs));
 			if (response.getMetadata().getModel() != null && !response.getMetadata().getModel().isBlank()) {
 				model = response.getMetadata().getModel();
 			}
@@ -136,8 +141,33 @@ public record RecordedAnswers(String model, String recordedOn, List<String> answ
 			return delegate.getDefaultOptions();
 		}
 
-		public RecordedAnswers recording(String recordedOn) {
-			return new RecordedAnswers(model, recordedOn, List.copyOf(answers));
+		/** The answers so far, in call order. A call that failed has no entry. */
+		public List<Call> calls() {
+			return List.copyOf(calls);
 		}
+
+		/** The text of each answer so far, in call order. */
+		public List<String> answers() {
+			return calls.stream().map(Call::text).toList();
+		}
+
+		public RecordedAnswers recording(String recordedOn) {
+			return new RecordedAnswers(model, recordedOn, answers());
+		}
+
+		private static int orZero(@Nullable Integer tokens) {
+			return tokens == null ? 0 : tokens;
+		}
+	}
+
+	/**
+	 * One answer of the model.
+	 *
+	 * @param text the answer text, empty if the response had no result
+	 * @param inputTokens the prompt tokens the provider reported, 0 if it reported none
+	 * @param outputTokens the completion tokens the provider reported, 0 if it reported none
+	 * @param durationMs how long the call took, including the provider client's own retries
+	 */
+	public record Call(String text, int inputTokens, int outputTokens, long durationMs) {
 	}
 }

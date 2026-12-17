@@ -10,6 +10,8 @@ spring:
 
 job-matcher:
   profile-path: classpath:profile/candidate.yaml
+  parser:
+    structured-output: native
 
 management:
   endpoints:

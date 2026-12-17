@@ -1,5 +1,5 @@
 # Candidate profile used by POST /api/vacancies/match (tool getCandidateProfile).
-# Filled in from the LinkedIn profile export (Profile.pdf). Field names and allowed values follow
+# Filled in from the LinkedIn profile export. Field names and allowed values follow
 # com.jobmatcher.profile.CandidateProfile; the file is validated on startup.
 
 name: Evgeniia Bogdanovskaia

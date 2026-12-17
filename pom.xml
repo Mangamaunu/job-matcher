@@ -16,7 +16,7 @@
 	<properties>
 		<java.version>25</java.version>
 		<spring-ai.version>2.1.0</spring-ai.version>
-		<surefire.excludedGroups>eval</surefire.excludedGroups>
+		<surefire.excludedGroups>eval,experiment</surefire.excludedGroups>
 		<argLine/>
 	</properties>
 	<dependencies>
@@ -92,6 +92,7 @@
 				<configuration>
 					<argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar} -Xshare:off</argLine>
 					<excludedGroups>${surefire.excludedGroups}</excludedGroups>
+					<failIfNoTests>true</failIfNoTests>
 				</configuration>
 			</plugin>
 		</plugins>
