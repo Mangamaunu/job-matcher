@@ -5,10 +5,10 @@ import com.jobmatcher.llm.RawAnswerConverter;
 import com.jobmatcher.profile.CandidateProfile;
 import com.jobmatcher.profile.CandidateProfileRepository;
 import com.jobmatcher.testsupport.TestPrompts;
-import com.jobmatcher.tools.VacancyTools;
 import com.jobmatcher.vacancy.Grade;
 import com.jobmatcher.vacancy.Vacancy;
 import com.jobmatcher.vacancy.VacancyParser;
+import com.jobmatcher.vacancy.VacancyParsingException;
 import com.jobmatcher.vacancy.WorkFormat;
 import jakarta.validation.Validation;
 import jakarta.validation.ValidatorFactory;
@@ -20,13 +20,10 @@ import org.mockito.ArgumentCaptor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.MessageType;
-import org.springframework.ai.chat.messages.ToolResponseMessage;
 import org.springframework.ai.chat.model.ChatModel;
-import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.model.tool.StructuredOutputChatOptions;
 import org.springframework.ai.model.tool.ToolCallingChatOptions;
-import org.springframework.ai.model.tool.ToolCallingManager;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -34,14 +31,14 @@ import java.util.List;
 
 import static com.jobmatcher.testsupport.ChatResponses.mockChatModel;
 import static com.jobmatcher.testsupport.ChatResponses.text;
-import static com.jobmatcher.testsupport.ChatResponses.toolCall;
-import static com.jobmatcher.testsupport.ChatResponses.toolCalls;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class MatchServiceTest {
@@ -84,74 +81,78 @@ class MatchServiceTest {
 		when(vacancyParser.parse(VACANCY_TEXT)).thenReturn(new Vacancy("Senior Java Engineer", "Acme", null,
 				WorkFormat.REMOTE, Grade.SENIOR, null, List.of("Java", "Kafka"), List.of(), List.of(), null));
 		service = new MatchService(ChatClient.builder(model), TestPrompts.load(), validatorFactory.getValidator(),
-				ToolCallingManager.builder().build(), new VacancyTools(profileRepository, vacancyParser));
+				vacancyParser, profileRepository);
 	}
 
 	@Test
-	void executesRequestedToolsThenReturnsFinalAnswer() {
-		when(model.call(any(Prompt.class))).thenReturn(bothTools(), text(VALID));
+	void putsProfileParsedVacancyAndTextIntoOnePrompt() {
+		when(model.call(any(Prompt.class))).thenReturn(text(VALID));
 
 		MatchResult result = service.match(VACANCY_TEXT);
 
 		assertThat(result.score()).isEqualTo(60);
 		assertThat(result.recommendation()).isEqualTo(Recommendation.APPLY_WITH_CAVEATS);
 		assertThat(result.gaps()).extracting(Evidence::quote).containsExactly("Must know Kafka");
-		verify(profileRepository, times(1)).get();
 		verify(vacancyParser, times(1)).parse(VACANCY_TEXT);
 
-		List<Message> second = prompts(2).get(1).getInstructions();
-		assertThat(second).extracting(Message::getMessageType)
-			.containsExactly(MessageType.SYSTEM, MessageType.USER, MessageType.ASSISTANT, MessageType.TOOL);
-		ToolResponseMessage toolResults = (ToolResponseMessage) second.getLast();
-		assertThat(toolResults.getResponses()).extracting(ToolResponseMessage.ToolResponse::name)
-			.containsExactly("getCandidateProfile", "parseVacancy");
-		assertThat(toolResults.getResponses().getFirst().responseData()).contains("Backend engineer");
-		assertThat(toolResults.getResponses().getLast().responseData()).contains("Kafka");
+		List<Message> messages = prompts(1).getFirst().getInstructions();
+		assertThat(messages).extracting(Message::getMessageType).containsExactly(MessageType.SYSTEM, MessageType.USER);
+		assertThat(messages.getLast().getText()).contains("\"headline\":\"Backend engineer\"")
+			.contains("\"requiredSkills\":[\"Java\",\"Kafka\"]")
+			.contains("\"grade\":\"SENIOR\"")
+			.contains("<vacancy>\n" + VACANCY_TEXT + "\n</vacancy>");
 	}
 
 	@Test
-	void retriesQuoteNotFoundInVacancyWithTheWholeConversation() {
-		when(model.call(any(Prompt.class))).thenReturn(bothTools(), text(INVENTED_QUOTE), text(VALID));
+	void retriesQuoteNotFoundInVacancyWithTheConversation() {
+		when(model.call(any(Prompt.class))).thenReturn(text(INVENTED_QUOTE), text(VALID));
 
 		MatchResult result = service.match(VACANCY_TEXT);
 
 		assertThat(result.gaps()).extracting(Evidence::quote).containsExactly("Must know Kafka");
 		verify(vacancyParser, times(1)).parse(VACANCY_TEXT);
 
-		List<Message> retry = prompts(3).get(2).getInstructions();
+		List<Message> retry = prompts(2).get(1).getInstructions();
 		assertThat(retry).extracting(Message::getMessageType)
-			.containsExactly(MessageType.SYSTEM, MessageType.USER, MessageType.ASSISTANT, MessageType.TOOL,
-					MessageType.ASSISTANT, MessageType.USER);
-		assertThat(retry.get(4).getText()).isEqualTo(INVENTED_QUOTE);
+			.containsExactly(MessageType.SYSTEM, MessageType.USER, MessageType.ASSISTANT, MessageType.USER);
+		assertThat(retry.get(2).getText()).isEqualTo(INVENTED_QUOTE);
 		assertThat(retry.getLast().getText()).contains("gaps[0].quote: not found in the vacancy text");
 	}
 
 	@Test
 	void throwsWhenQuoteIsStillNotFoundAfterRetry() {
-		when(model.call(any(Prompt.class))).thenReturn(bothTools(), text(INVENTED_QUOTE), text(INVENTED_QUOTE));
+		when(model.call(any(Prompt.class))).thenReturn(text(INVENTED_QUOTE), text(INVENTED_QUOTE));
 
 		assertThatExceptionOfType(MatchValidationException.class).isThrownBy(() -> service.match(VACANCY_TEXT))
 			.satisfies(ex -> assertThat(ex.getErrors()).containsExactly(
 					"gaps[0].quote: not found in the vacancy text; copy the passage exactly"));
-		verify(model, times(3)).call(any(Prompt.class));
+		verify(model, times(2)).call(any(Prompt.class));
 	}
 
 	@Test
-	void stopsWhenModelKeepsCallingToolsPastTheCap() {
-		when(model.call(any(Prompt.class))).thenAnswer(invocation -> toolCalls(toolCall("getCandidateProfile", "{}")));
+	void throwsWhenModelReturnsNoAnswer() {
+		when(model.call(any(Prompt.class))).thenReturn(text(""));
 
 		assertThatExceptionOfType(NoModelAnswerException.class).isThrownBy(() -> service.match(VACANCY_TEXT))
-			.withMessageContaining("within " + MatchService.MAX_MODEL_CALLS + " model calls");
-		verify(model, times(MatchService.MAX_MODEL_CALLS)).call(any(Prompt.class));
+			.withMessageContaining("attempt 1");
+	}
+
+	@Test
+	void doesNotCallTheModelWhenTheVacancyCannotBeParsed() {
+		VacancyParsingException failure = new VacancyParsingException(List.of("title: must not be blank"));
+		when(vacancyParser.parse(VACANCY_TEXT)).thenThrow(failure);
+
+		assertThatThrownBy(() -> service.match(VACANCY_TEXT)).isSameAs(failure);
+		verifyNoInteractions(model);
 	}
 
 	/**
-	 * Every call, tool rounds and the retry included, offers both tools and asks for the {@link MatchResult} schema as
-	 * native structured output. Spring AI's Anthropic options drop the schema's {@code $schema} keyword.
+	 * Every call, the retry included, asks for the {@link MatchResult} schema as native structured output and offers
+	 * no tools. Spring AI's Anthropic options drop the schema's {@code $schema} keyword.
 	 */
 	@Test
-	void offersToolsAndMatchSchemaOnEveryCall() {
-		when(model.call(any(Prompt.class))).thenReturn(bothTools(), text(INVENTED_QUOTE), text(VALID));
+	void asksForMatchSchemaWithoutToolsOnEveryCall() {
+		when(model.call(any(Prompt.class))).thenReturn(text(INVENTED_QUOTE), text(VALID));
 		JsonMapper json = JsonMapper.shared();
 		ObjectNode expectedSchema = (ObjectNode) json
 			.readTree(new RawAnswerConverter<>(MatchResult.class).getJsonSchema());
@@ -159,19 +160,12 @@ class MatchServiceTest {
 
 		service.match(VACANCY_TEXT);
 
-		assertThat(prompts(3)).allSatisfy(prompt -> {
+		assertThat(prompts(2)).allSatisfy(prompt -> {
 			assertThat(prompt.getOptions()).isInstanceOfSatisfying(StructuredOutputChatOptions.class,
 					options -> assertThat(json.readTree(options.getOutputSchema())).isEqualTo(expectedSchema));
 			assertThat(prompt.getOptions()).isInstanceOfSatisfying(ToolCallingChatOptions.class,
-					options -> assertThat(options.getToolCallbacks())
-						.extracting(callback -> callback.getToolDefinition().name())
-						.containsExactlyInAnyOrder("getCandidateProfile", "parseVacancy"));
+					options -> assertThat(options.getToolCallbacks()).isNullOrEmpty());
 		});
-	}
-
-	private static ChatResponse bothTools() {
-		return toolCalls(toolCall("getCandidateProfile", "{}"),
-				toolCall("parseVacancy", "{\"text\":\"" + VACANCY_TEXT + "\"}"));
 	}
 
 	/**

@@ -16,7 +16,7 @@
 	<properties>
 		<java.version>25</java.version>
 		<spring-ai.version>2.1.0</spring-ai.version>
-		<surefire.excludedGroups>eval,experiment</surefire.excludedGroups>
+		<surefire.excludedGroups>eval,experiment,benchmark</surefire.excludedGroups>
 		<argLine/>
 	</properties>
 	<dependencies>

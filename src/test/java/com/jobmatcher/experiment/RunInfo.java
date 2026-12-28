@@ -29,7 +29,7 @@ public record RunInfo(String model, LocalDateTime start, Duration duration, @Nul
 	 * Dollars per million input and output tokens, from the Anthropic price list as of 2026-11-03. A model not listed
 	 * here gets no cost in {@code run.md}.
 	 */
-	static final Map<String, Price> PRICES = Map.of("claude-sonnet-5-5", new Price("2.00", "10.00"),
+	public static final Map<String, Price> PRICES = Map.of("claude-sonnet-5-5", new Price("2.00", "10.00"),
 			"claude-opus-5-5", new Price("4.00", "20.00"));
 
 	private static final BigDecimal MILLION = BigDecimal.valueOf(1_000_000);
@@ -79,9 +79,9 @@ public record RunInfo(String model, LocalDateTime start, Duration duration, @Nul
 	 * @param input dollars per million input tokens
 	 * @param output dollars per million output tokens
 	 */
-	record Price(String input, String output) {
+	public record Price(String input, String output) {
 
-		BigDecimal cost(long inputTokens, long outputTokens) {
+		public BigDecimal cost(long inputTokens, long outputTokens) {
 			return new BigDecimal(input).multiply(BigDecimal.valueOf(inputTokens))
 				.add(new BigDecimal(output).multiply(BigDecimal.valueOf(outputTokens)))
 				.divide(MILLION, 2, RoundingMode.HALF_UP);

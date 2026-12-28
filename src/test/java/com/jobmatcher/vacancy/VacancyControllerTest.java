@@ -133,7 +133,7 @@ class VacancyControllerTest {
 
 	@Test
 	void returns502WhenModelGivesNoAnswer() {
-		when(matchService.match(anyString())).thenThrow(new NoModelAnswerException("No final answer within 5 calls"));
+		when(matchService.match(anyString())).thenThrow(new NoModelAnswerException("The model returned no answer on attempt 1"));
 
 		MvcTestResult result = post("/api/vacancies/match", body(TEXT));
 

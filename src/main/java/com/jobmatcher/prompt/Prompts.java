@@ -58,8 +58,16 @@ public class Prompts {
 		return matchSystem.render();
 	}
 
-	public String matchUser(String vacancyText) {
-		return matchUser.render(Map.of("vacancyText", vacancyText));
+	/**
+	 * Renders the match request.
+	 *
+	 * @param vacancyText the vacancy as the user sent it
+	 * @param vacancyJson the parsed vacancy as JSON
+	 * @param profileJson the candidate profile as JSON
+	 */
+	public String matchUser(String vacancyText, String vacancyJson, String profileJson) {
+		return matchUser.render(
+				Map.of("vacancyText", vacancyText, "vacancyJson", vacancyJson, "profileJson", profileJson));
 	}
 
 	private static PromptTemplate load(Resource resource) {

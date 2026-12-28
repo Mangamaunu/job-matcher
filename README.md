@@ -4,8 +4,8 @@ A Spring Boot + Spring AI service that reads job vacancies with Claude:
 
 - `POST /api/vacancies/parse` turns a vacancy text into a structured `Vacancy`: title, company, location, work
   format, grade, salary, required and nice-to-have skills, languages and relocation.
-- `POST /api/vacancies/match` assesses how well a vacancy fits a candidate profile. The model calls two tools,
-  `getCandidateProfile()` and `parseVacancy(text)`, and answers with a 0–100 score, matched skills, gaps, red flags
+- `POST /api/vacancies/match` assesses how well a vacancy fits a candidate profile. The service parses the vacancy,
+  loads the profile and gives both to the model, which answers with a 0–100 score, matched skills, gaps, red flags
   and a recommendation. Every finding quotes the vacancy, and the service checks that each quote really occurs in it.
 - A dataset of 15 real AI/LLM engineering vacancies with hand-checked labels, and a field-level accuracy eval that
   runs offline in every build and live against the model on demand.
@@ -18,18 +18,18 @@ A Spring Boot + Spring AI service that reads job vacancies with Claude:
 - **Validation and one retry.** Each answer is checked with Bean Validation, and `/match` answers also with the quote
   check. If anything fails, the model gets its answer back with the list of errors and one chance to fix them. If the
   second answer still fails, the endpoint returns 422 with the errors.
-- **Tool calling.** `/match` runs the tool loop itself instead of leaving it to Spring AI's tool advisor: it executes
-  the tools the model asks for with `ToolCallingManager`, at most 5 model calls per attempt, so the loop is visible
-  in the logs and testable with a mocked model.
+- **A workflow, not an agent.** `/match` always takes the same steps, so the service runs them itself: it parses the
+  vacancy with the same parser as `/parse`, then puts the profile, the parsed fields and the vacancy text into one
+  prompt. An earlier version gave the model tools instead; see
+  [Why `/match` no longer uses tools](#why-match-no-longer-uses-tools).
 - **Prompts** live in `src/main/resources/prompts/*.st`, not in Java code.
 - **Candidate profile** is a YAML file, read and validated at startup.
 
 | Package     | Content                                                                    |
 |-------------|----------------------------------------------------------------------------|
 | `vacancy`   | `Vacancy` model, `VacancyParser`, `VacancyController` (both endpoints)      |
-| `match`     | `MatchResult` model, `MatchService` (tool loop), `QuoteVerifier`            |
+| `match`     | `MatchResult` model, `MatchService` (parse, then match), `QuoteVerifier`    |
 | `profile`   | `CandidateProfile` and its YAML repository                                  |
-| `tools`     | `VacancyTools`: the two `@Tool` methods                                     |
 | `llm`       | shared structured-output converter that keeps the model's raw answer        |
 | `prompt`    | `Prompts`: loads the templates                                              |
 | `web`       | `ApiExceptionHandler`: errors as `ProblemDetail`                            |
@@ -136,8 +136,7 @@ jq -Rs '{text: .}' vacancy.txt | curl -s localhost:8080/api/vacancies/match \
   -H 'Content-Type: application/json' --data @-
 ```
 
-Takes about 30 seconds: the model first calls both tools (the parse inside `parseVacancy` is a model call of its
-own), then answers. Shortened response for a Senior LLM Engineer research role and a backend engineer's profile:
+Takes about 12 seconds: two model calls, the parse and then the match. Shortened response for a Senior LLM Engineer research role and a backend engineer's profile:
 
 ```json
 {
@@ -172,7 +171,7 @@ Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `ProblemDetail` re
 |--------|---------------------------------------------------------------|--------------------------------------------------------|
 | 400    | blank or too long `text`, missing or malformed JSON           | `errors`: e.g. `["text: must not be blank"]`           |
 | 422    | the model's answer is still invalid after the one correction  | `errors`: e.g. `["gaps[0].quote: not found in the vacancy text; copy the passage exactly"]` |
-| 502    | Anthropic failed, returned nothing, or `/match` needed more than 5 model calls | `providerStatus` for API errors, e.g. 429 |
+| 502    | Anthropic failed or returned nothing                          | `providerStatus` for API errors, e.g. 429              |
 
 ## Tests
 
@@ -181,7 +180,7 @@ Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `ProblemDetail` re
 ```
 
 Runs 135 tests without network access: the model is a mocked `ChatModel` everywhere. They cover the parser's
-validation and retry, the `/match` tool loop and its cap, the quote check, the request schema, the profile loading,
+validation and retry, the `/match` workflow and its prompt, the quote check, the request schema, the profile loading,
 the prompt templates, both endpoints' status codes, the eval scoring, and the offline eval below.
 
 ## Eval
@@ -229,6 +228,37 @@ The most common mistakes:
 - **Guessed values** the prompt forbids: a MIDDLE grade from years of experience (2 vacancies), EUR for a salary
   without a currency, `relocation: false` where relocation isn't mentioned.
 - **One unusual salary format**, "5.100.00 – 6.800.00 EUR gross" per month, was missed entirely.
+
+## Why `/match` no longer uses tools
+
+The first version gave the model two tools, `getCandidateProfile()` and `parseVacancy(text)`, and let it call them.
+But tool arguments are generated by the model, so to call `parseVacancy` it had to write the whole vacancy out again
+as output tokens, the slowest and most expensive kind: on Sonnet output costs 5 times as much as input. Nothing
+checked that the copy was faithful either; the model could shorten or "fix" the text before it was parsed.
+
+The steps of `/match` are always the same, so they don't need an agent. Now the service parses the vacancy itself
+and puts the parsed fields and the profile into the prompt; the model only compares. Measured with
+`MatchBenchmarkTest` on the 15 vacancies of the eval dataset, one match each, claude-sonnet-5-5, 2026-12-28:
+
+| Per match, mean               | Tools (before) | Workflow (after) |
+|-------------------------------|---------------:|-----------------:|
+| Time                          |         23.9 s |           11.8 s |
+| Time, min–max                 |    20.1–35.4 s |       9.4–17.6 s |
+| Model calls                   |              3 |                2 |
+| Input tokens                  |         17,955 |           10,953 |
+| Output tokens                 |          3,750 |            1,674 |
+| Cost                          |        $0.073 |           $0.039 |
+
+Twice as fast and about half the cost. Before, the first call only asked for the tools and took 9.2 s, writing
+1,733 output tokens on average, almost all of them the copied vacancy; then the parse (2.8 s) and the answer
+(11.9 s), which got the whole conversation again as input. In this run the model copied every vacancy exactly
+(15 of 15), so the risk didn't show; now it can't happen at all. No match needed the correction retry in either
+run. To rerun (about 4 minutes, $0.60):
+
+```bash
+set -a; source .env; set +a
+./mvnw test -Dsurefire.excludedGroups= -Dgroups=benchmark -Dbenchmark.label=after
+```
 
 ## Experiments
 

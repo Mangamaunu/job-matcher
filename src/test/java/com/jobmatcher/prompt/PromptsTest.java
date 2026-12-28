@@ -20,15 +20,24 @@ class PromptsTest {
 	@Test
 	void systemPromptsRenderWithoutVariables() {
 		assertThat(prompts.vacancyParseSystem()).isNotBlank().contains("# title");
-		assertThat(prompts.matchSystem()).isNotBlank().contains("getCandidateProfile").contains("parseVacancy");
+		assertThat(prompts.matchSystem()).isNotBlank().contains("parsed_vacancy").doesNotContain("parseVacancy");
 	}
 
 	@Test
 	void userPromptsPutVacancyTextVerbatimInsideVacancyTags() {
 		assertThat(prompts.vacancyParseUser(VACANCY_TEXT)).contains("<vacancy>\n" + VACANCY_TEXT + "\n</vacancy>")
 			.doesNotContain("{vacancyText}");
-		assertThat(prompts.matchUser(VACANCY_TEXT)).contains("<vacancy>\n" + VACANCY_TEXT + "\n</vacancy>")
+		assertThat(prompts.matchUser(VACANCY_TEXT, "{}", "{}")).contains("<vacancy>\n" + VACANCY_TEXT + "\n</vacancy>")
 			.doesNotContain("{vacancyText}");
+	}
+
+	@Test
+	void matchUserPromptPutsProfileAndParsedVacancyInTheirTags() {
+		String rendered = prompts.matchUser(VACANCY_TEXT, "{\"title\":\"Java Engineer\"}", "{\"headline\":\"Dev\"}");
+
+		assertThat(rendered).contains("<parsed_vacancy>\n{\"title\":\"Java Engineer\"}\n</parsed_vacancy>")
+			.contains("<candidate_profile>\n{\"headline\":\"Dev\"}\n</candidate_profile>")
+			.doesNotContain("{vacancyJson}", "{profileJson}");
 	}
 
 	@Test
