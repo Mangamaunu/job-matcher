@@ -229,3 +229,108 @@ The most common mistakes:
 - **Guessed values** the prompt forbids: a MIDDLE grade from years of experience (2 vacancies), EUR for a salary
   without a currency, `relocation: false` where relocation isn't mentioned.
 - **One unusual salary format**, "5.100.00 – 6.800.00 EUR gross" per month, was missed entirely.
+
+## Experiments
+
+Three experiments compare the parser's configuration with variants that each change one thing: how the JSON schema
+reaches the model, worked examples in the system prompt, and the rule against inventing values. claude-sonnet-5-5,
+2026-12-17, 15 vacancies × 3 runs per variant (4 variants, 180 parses), 188 model calls, $2.39. Raw results are not
+kept in the repository; to rerun (about 7 minutes):
+
+```bash
+set -a; source .env; set +a
+./mvnw test -Dsurefire.excludedGroups= -Dgroups=experiment \
+  -Dexperiment.variants=baseline,prompt,few-shot,no-rule -Dexperiment.runs=3
+```
+
+It writes `parses.jsonl`, a field report per run, `summary.md` and `run.md` to `target/experiments/<date>/`.
+Accuracies below are the overall field accuracy of the eval, as mean (min–max) over the 3 runs.
+
+### 1. Native structured output vs JSON requested in the prompt
+
+Native: the schema goes to the API, which constrains the answer to it (the default). Prompt: Spring AI appends the
+schema and "Your response should be in JSON format" to the user message. Counts are out of 45 parses, per run in
+brackets; "unreadable" and "invalid" count first answers, and the retry decides "fixed".
+
+| Mode | Unreadable | Invalid | Fixed by the retry | Not fixed | Fenced | Accuracy | Mean time |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| native | 0 (0 · 0 · 0) | 0 | 0 | 0 | 0 | 90.7% (89.2–92.4%) | 2.3 s |
+| prompt | 8 (2 · 3 · 3) | 0 | 8 | 0 | 0 | 94.5% (94.0–95.0%) | 2.6 s |
+
+Native output never produced an unreadable answer. Asking for JSON in the prompt did in 8 of 45, always the same way:
+the model wrote a complete JSON object, corrected itself in prose ("Wait — Spanish is stated as a plus, so it should
+not be listed as a required language. Corrected output:") and wrote a second one. The retry fixed all 8. Every
+correction was about a language rule; native output leaves no room for one. No answer came in a code block, so
+Spring AI's cleaning of fences was never needed.
+
+Prompt mode scored higher, and the run ranges don't overlap. The difference is spread over several vacancies: native
+output guessed a grade no seniority word supports (2 vacancies, every run), left out a stated salary (1 vacancy, 2
+runs) and a stated location (1 vacancy, every run). Prompt mode did worse on the languages of 2 vacancies and on one
+location. The runs don't show why. With 15 vacancies this is a lead worth following up, not proof that prompt mode extracts better.
+
+### 2. Zero-shot vs few-shot
+
+Few-shot adds two worked examples to the system prompt: vacancies from outside the dataset (Elastic, Preply) with
+their expected JSON. Fields that changed:
+
+| Field | Zero-shot | Few-shot |
+|---|---:|---:|
+| grade | 86.7% (86.7–86.7%) | 60.0% (60.0–60.0%) |
+| languages | 86.7% (86.7–86.7%) | 88.9% (88.9–88.9%) |
+| required skills | 77.4% (77.0–77.9%) | 75.5% (75.0–76.0%) |
+| location | 91.1% (86.7–93.3%) | 93.3% (93.3–93.3%) |
+| salary min, max, period | 95.6% (93.3–100.0%) | 93.3% (93.3–93.3%) |
+| **Overall** | **90.7% (89.2–92.4%)** | **88.3% (87.9–88.6%)** |
+| Input tokens per parse | 4,437 | 6,569 |
+
+The examples made the parser worse overall, with run ranges apart, at 48% more input tokens. They helped a little
+with an error kind they were chosen for, a language that is only "a plus" listed as required: fixed for 1 of the 3
+vacancies with it. But few-shot filled in a
+grade for 4 more vacancies whose text states only years of experience, which the prompt forbids; likely because both
+examples have a grade, so neither shows the field left out. No skill or language was copied from the examples into
+another vacancy. The examples were picked for the errors of the first eval run, so gains on those errors may be
+optimistic for this dataset.
+
+### 3. Salary hallucinations with and without the "don't invent" rule
+
+The no-rule variant removes from the system prompt the general rule against guessing and the salary rules that say to
+leave out an amount, part or period the vacancy doesn't state. 11 vacancies have no salary.
+
+| | With the rule | Without |
+|---|---:|---:|
+| Invented salary, of 33 | 0 (0 · 0 · 0) | 0 (0 · 0 · 0) |
+| Invented min, max or period, of 45 | 0 | 0 |
+| Invented currency, of 45 | 3 (1 · 1 · 1) | 3 (1 · 1 · 1) |
+| Accuracy | 90.7% (89.2–92.4%) | 89.5% (87.2–91.5%) |
+
+Without the rule the model invented no salary either. The only invented part, in both variants and every run, is EUR
+for a vacancy that says "salary: 45k-55k per year" with no currency, guessed from its location in Barcelona. No
+amount was invented or misread from another number in the text. Other fields stayed within run-to-run variation,
+except nice-to-have skills (76.7% → 70.9%). On this dataset the rule makes no measurable difference; it costs about 90
+input tokens.
+
+### Proposed decisions
+
+None of these is applied; the parser's defaults are unchanged, so the offline eval's recordings and its 85% threshold
+stay as they are.
+
+- **Keep native structured output for now, and find out why it scored lower.** It is the only mode that never
+  needed a retry, while prompt mode took 8 extra calls and about 20% more input tokens. But prompt mode's higher
+  accuracy is outside the run ranges, so it deserves a follow-up: look at why native output guesses a grade and drops
+  a stated salary or location, then repeat the comparison on more vacancies before switching.
+- **Don't adopt few-shot with these examples.** If worked examples are tried again, the pair should include a vacancy
+  without a seniority word and with the grade left out, and the comparison should be rerun.
+- **Keep the "don't invent" rule.** It made no measurable difference here but costs about 90 tokens and says what
+  the labels expect. A variant without the schema's "null if no salary is mentioned" as well isn't worth the harness
+  change: without the rule the model still invented nothing to compare against.
+- **Fix the borrowing check to treat a hyphen like a space**, so that "open-source" matches "Open source"; it reported
+  one false borrowing in this run.
+
+### Caveats
+
+- 15 vacancies; differences inside the run ranges are not measurable.
+- No temperature control: the API rejects sampling options for this model, so runs vary by themselves.
+- One model; other models may react differently.
+- Experiment 3: the JSON schema also describes the salary as "null if no salary is mentioned", and native output sends
+  the schema with every request. Both variants keep that description, so the experiment measures the prompt rule on
+  top of it.

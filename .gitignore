@@ -33,3 +33,6 @@ build/
 
 ### Local secrets ###
 .env
+
+### Experiment results (kept locally, not in git) ###
+experiment-results/
