@@ -21,7 +21,7 @@ class ExampleBorrowingsTest {
 	private static final Vacancy NO_SKILLS = vacancy(List.of(), List.of(), List.of());
 
 	private final ExampleBorrowings borrowings = new ExampleBorrowings(List.of(
-			vacancy(List.of("Python", "Node.js"), List.of("Machine Learning"), List.of()),
+			vacancy(List.of("Python", "Node.js"), List.of("Machine Learning", "Open source"), List.of()),
 			vacancy(List.of("C++", "Kubernetes"), List.of(), List.of("German"))));
 
 	@Test
@@ -55,6 +55,11 @@ class ExampleBorrowingsTest {
 			C++        | Strong C skills.                    | true
 			C++        | Strong C++ skills.                  | false
 			Node.js    | Built on Node.js 22.                | false
+			Open source | notable open-source contributions  | false
+			Open-source | We publish open source software.   | false
+			Open source | Open - source work                 | false
+			Open source | We publish opensource tools.       | true
+			Open source | Source code is open.               | true
 			""")
 	void looksForWholeNamesInTheText(String skill, String text, boolean borrowed) {
 		Vacancy parsed = vacancy(List.of(skill), List.of(), List.of());

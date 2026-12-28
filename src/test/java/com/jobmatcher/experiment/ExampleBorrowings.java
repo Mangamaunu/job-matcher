@@ -37,7 +37,8 @@ public final class ExampleBorrowings {
 		.enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
 		.build();
 
-	private static final Pattern SPACES = Pattern.compile("\\s+");
+	/** What may stand between the words of a name: spaces or hyphens, so "open-source" is "Open source". */
+	private static final Pattern WORD_SEPARATOR = Pattern.compile("[\\s\\-\u2010\u2011]+");
 
 	/** The examples' skill and language names, by their normalized form. */
 	private final Map<String, String> exampleNames = new LinkedHashMap<>();
@@ -57,7 +58,7 @@ public final class ExampleBorrowings {
 	 * Returns the example names the parse lists although the vacancy's label and text don't, as the examples write
 	 * them, in the examples' order. Names are matched as {@link FieldComparator} matches them ("Node.js" and "NodeJS"
 	 * are the same). The text contains a name if it contains the example's or the parse's spelling standing on its own,
-	 * ignoring case and how much space is between its words.
+	 * ignoring case and whether its words are separated by spaces or hyphens, and how many.
 	 *
 	 * @param expected the vacancy's label
 	 * @param parsed the parsed vacancy, or {@code null} if the parse failed
@@ -80,8 +81,9 @@ public final class ExampleBorrowings {
 	}
 
 	private static boolean contains(String normalizedText, String name) {
-		String words = SPACES.splitAsStream(normalize(name).strip()).map(Pattern::quote)
-			.reduce((left, right) -> left + "\\s+" + right)
+		String words = WORD_SEPARATOR.splitAsStream(normalize(name).strip()).filter(word -> !word.isEmpty())
+			.map(Pattern::quote)
+			.reduce((left, right) -> left + WORD_SEPARATOR.pattern() + right)
 			.orElseThrow();
 		return Pattern.compile("(?<![\\p{L}\\p{N}])" + words + "(?![\\p{L}\\p{N}+#])").matcher(normalizedText).find();
 	}

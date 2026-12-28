@@ -341,8 +341,8 @@ input tokens.
 
 ### Proposed decisions
 
-None of these is applied; the parser's defaults are unchanged, so the offline eval's recordings and its 85% threshold
-stay as they are.
+None of the first three is applied; the parser's defaults are unchanged, so the offline eval's recordings and its 85%
+threshold stay as they are.
 
 - **Keep native structured output for now, and find out why it scored lower.** It is the only mode that never
   needed a retry, while prompt mode took 8 extra calls and about 20% more input tokens. But prompt mode's higher
@@ -354,7 +354,7 @@ stay as they are.
   the labels expect. A variant without the schema's "null if no salary is mentioned" as well isn't worth the harness
   change: without the rule the model still invented nothing to compare against.
 - **Fix the borrowing check to treat a hyphen like a space**, so that "open-source" matches "Open source"; it reported
-  one false borrowing in this run.
+  one false borrowing in this run. Done: rerun on this run's parses, the check no longer reports it.
 
 ### Caveats
 
