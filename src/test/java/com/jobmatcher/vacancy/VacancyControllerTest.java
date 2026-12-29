@@ -5,6 +5,8 @@ import com.anthropic.core.http.Headers;
 import com.anthropic.errors.AnthropicIoException;
 import com.anthropic.errors.RateLimitException;
 import com.jobmatcher.llm.NoModelAnswerException;
+import com.jobmatcher.llm.RequestDeadline;
+import com.jobmatcher.llm.RequestTimeoutException;
 import com.jobmatcher.match.Evidence;
 import com.jobmatcher.match.MatchResult;
 import com.jobmatcher.match.MatchService;
@@ -23,6 +25,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
@@ -32,7 +35,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @WebMvcTest(VacancyController.class)
-@Import(ApiExceptionHandler.class)
+@Import({ ApiExceptionHandler.class, RequestDeadline.class })
 class VacancyControllerTest {
 
 	private static final String TEXT = "Senior Java Engineer at Acme. Fully remote.";
@@ -153,6 +156,42 @@ class VacancyControllerTest {
 		assertThat(result).hasStatus(HttpStatus.BAD_GATEWAY);
 		assertThat(result).bodyJson().extractingPath("$.title").isEqualTo("Language model provider error");
 		assertThat(result).bodyJson().extractingPath("$.providerStatus").isEqualTo(429);
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "/api/vacancies/parse", "/api/vacancies/match" })
+	void returns504WhenTheRequestTakesLongerThanItsDeadline(String uri) {
+		when(vacancyParser.parse(anyString())).thenThrow(new RequestTimeoutException(Duration.ofSeconds(60)));
+		when(matchService.match(anyString())).thenThrow(new RequestTimeoutException(Duration.ofSeconds(60)));
+
+		MvcTestResult result = post(uri, body(TEXT));
+
+		assertThat(result).hasStatus(HttpStatus.GATEWAY_TIMEOUT);
+		assertThat(result).bodyJson().extractingPath("$.title").isEqualTo("Language model timeout");
+		assertThat(result).bodyJson().extractingPath("$.detail")
+			.isEqualTo("The language model didn't answer within 60 s.");
+	}
+
+	@Test
+	void parsesOnAVirtualThread() {
+		when(vacancyParser.parse(TEXT)).thenAnswer(invocation -> {
+			assertThat(Thread.currentThread().isVirtual()).isTrue();
+			return new Vacancy("Senior Java Engineer", "Acme", null, WorkFormat.REMOTE, null, null, List.of(), List.of(),
+					List.of(), null);
+		});
+
+		assertThat(post("/api/vacancies/parse", body(TEXT))).hasStatusOk();
+	}
+
+	@Test
+	void matchesOnAVirtualThread() {
+		when(matchService.match(TEXT)).thenAnswer(invocation -> {
+			assertThat(Thread.currentThread().isVirtual()).isTrue();
+			return new MatchResult(50, List.of(), List.of(), List.of(), Recommendation.APPLY_WITH_CAVEATS,
+					new Evidence("Some fit", "Java Engineer"));
+		});
+
+		assertThat(post("/api/vacancies/match", body(TEXT))).hasStatusOk();
 	}
 
 	/** Spring AI may wrap the SDK's exception; the handler must still recognise it. */

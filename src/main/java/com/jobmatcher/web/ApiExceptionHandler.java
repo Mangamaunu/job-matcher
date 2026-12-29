@@ -3,6 +3,7 @@ package com.jobmatcher.web;
 import com.anthropic.errors.AnthropicException;
 import com.anthropic.errors.AnthropicServiceException;
 import com.jobmatcher.llm.NoModelAnswerException;
+import com.jobmatcher.llm.RequestTimeoutException;
 import com.jobmatcher.match.MatchValidationException;
 import com.jobmatcher.vacancy.VacancyParsingException;
 import org.slf4j.Logger;
@@ -21,8 +22,8 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 /**
  * Turns errors into {@link ProblemDetail} responses: 400 for an invalid request (via
  * {@link ResponseEntityExceptionHandler}), 422 when the model's parse or match can't be made valid, 502 when the
- * language model provider fails or returns nothing. Validation errors are listed in an {@code errors} property as
- * {@code path: message} lines.
+ * language model provider fails or returns nothing, 504 when the request takes longer than its deadline. Validation
+ * errors are listed in an {@code errors} property as {@code path: message} lines.
  */
 @RestControllerAdvice
 public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
@@ -80,6 +81,15 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	private static ProblemDetail badGateway(String detail) {
 		ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY, detail);
 		problem.setTitle("Language model provider error");
+		return problem;
+	}
+
+	@ExceptionHandler(RequestTimeoutException.class)
+	ProblemDetail handleTimeout(RequestTimeoutException ex) {
+		log.error("Request to the language model timed out", ex);
+		ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.GATEWAY_TIMEOUT,
+				"The language model didn't answer within " + ex.getTimeout().toSeconds() + " s.");
+		problem.setTitle("Language model timeout");
 		return problem;
 	}
 }

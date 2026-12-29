@@ -5,3 +5,4 @@ spring:
 
 job-matcher:
   profile-path: classpath:profile/candidate.yaml
+  request-timeout: 60s

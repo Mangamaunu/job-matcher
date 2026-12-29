@@ -22,6 +22,12 @@ A Spring Boot + Spring AI service that reads job vacancies with Claude:
   vacancy with the same parser as `/parse`, then puts the profile, the parsed fields and the vacancy text into one
   prompt. An earlier version gave the model tools instead; see
   [Why `/match` no longer uses tools](#why-match-no-longer-uses-tools).
+- **Limits per request.** `/match` makes at most 4 model calls: the parse and the match, each with its one retry.
+  Both endpoints run within a deadline, 60 s by default: the work runs on a virtual thread, and when the deadline
+  passes the client gets 504 and the work is interrupted. An advisor on every `ChatClient` also refuses model calls
+  after the deadline, since an HTTP call already under way may not stop on interrupt; that call ends at the Anthropic
+  client's own 60 s timeout. Tomcat serves requests on virtual threads too, so a request waiting for the model holds
+  no platform thread.
 - **Prompts** live in `src/main/resources/prompts/*.st`, not in Java code.
 - **Candidate profile** is a YAML file, read and validated at startup.
 
@@ -51,6 +57,8 @@ ANTHROPIC_API_KEY=sk-ant-...
 | `ANTHROPIC_API_KEY`                    | –                                  | required                                        |
 | `ANTHROPIC_MODEL`                      | `claude-sonnet-5-5`                | Claude model for both endpoints                 |
 | `job-matcher.profile-path`             | `classpath:profile/candidate.yaml` | candidate profile, e.g. `file:/path/to/me.yaml` |
+| `job-matcher.request-timeout`          | `60s`                              | deadline for a whole `/parse` or `/match`       |
+| `spring.ai.anthropic.timeout`          | `60s`                              | timeout of one HTTP call to Anthropic           |
 
 The model runs with a 4096-token answer limit. There is no temperature setting: the current Anthropic API rejects
 sampling options, so answers can differ slightly between runs.
@@ -172,6 +180,7 @@ Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `ProblemDetail` re
 | 400    | blank or too long `text`, missing or malformed JSON           | `errors`: e.g. `["text: must not be blank"]`           |
 | 422    | the model's answer is still invalid after the one correction  | `errors`: e.g. `["gaps[0].quote: not found in the vacancy text; copy the passage exactly"]` |
 | 502    | Anthropic failed or returned nothing                          | `providerStatus` for API errors, e.g. 429              |
+| 504    | the request took longer than `job-matcher.request-timeout`    | –                                                      |
 
 ## Tests
 
@@ -179,9 +188,10 @@ Errors are [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) `ProblemDetail` re
 ./mvnw verify
 ```
 
-Runs 135 tests without network access: the model is a mocked `ChatModel` everywhere. They cover the parser's
-validation and retry, the `/match` workflow and its prompt, the quote check, the request schema, the profile loading,
-the prompt templates, both endpoints' status codes, the eval scoring, and the offline eval below.
+Runs 265 tests without network access: the model is a mocked `ChatModel` everywhere. They cover the parser's
+validation and retry, the `/match` workflow and its limit of 4 model calls, the request deadline (timeout, interrupt,
+no model calls after it, virtual threads), the quote check, the request schema, the profile loading, the prompt
+templates, both endpoints' status codes, the eval scoring, the experiment harness, and the offline eval below.
 
 ## Eval
 

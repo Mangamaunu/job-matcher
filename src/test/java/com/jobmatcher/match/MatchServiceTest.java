@@ -6,6 +6,7 @@ import com.jobmatcher.profile.CandidateProfile;
 import com.jobmatcher.profile.CandidateProfileRepository;
 import com.jobmatcher.testsupport.TestPrompts;
 import com.jobmatcher.vacancy.Grade;
+import com.jobmatcher.vacancy.StructuredOutputMode;
 import com.jobmatcher.vacancy.Vacancy;
 import com.jobmatcher.vacancy.VacancyParser;
 import com.jobmatcher.vacancy.VacancyParsingException;
@@ -47,6 +48,14 @@ class MatchServiceTest {
 			+ "Fully remote.";
 
 	private static final String VALID = answer("Must know Kafka");
+
+	private static final String VALID_VACANCY = """
+			{"title":"Senior Java Engineer","company":"Acme","workFormat":"REMOTE","grade":"SENIOR",
+			 "requiredSkills":["Java"],"niceToHaveSkills":[],"languages":[]}""";
+
+	private static final String BLANK_TITLE_VACANCY = """
+			{"title":"","company":"Acme","workFormat":"REMOTE",
+			 "requiredSkills":["Java"],"niceToHaveSkills":[],"languages":[]}""";
 
 	/** Valid JSON for a {@link MatchResult}, but the gap's quote isn't in the vacancy text. */
 	private static final String INVENTED_QUOTE = answer("Kafka experience is required");
@@ -144,6 +153,20 @@ class MatchServiceTest {
 
 		assertThatThrownBy(() -> service.match(VACANCY_TEXT)).isSameAs(failure);
 		verifyNoInteractions(model);
+	}
+
+	/** The parse and the match each fail once, and the match fails again: the most model calls one match makes. */
+	@Test
+	void makesAtMostFourModelCalls() {
+		VacancyParser realParser = new VacancyParser(ChatClient.builder(model), TestPrompts.load(),
+				validatorFactory.getValidator(), StructuredOutputMode.NATIVE);
+		MatchService withRealParser = new MatchService(ChatClient.builder(model), TestPrompts.load(),
+				validatorFactory.getValidator(), realParser, profileRepository);
+		when(model.call(any(Prompt.class))).thenReturn(text(BLANK_TITLE_VACANCY), text(VALID_VACANCY),
+				text(INVENTED_QUOTE), text(INVENTED_QUOTE));
+
+		assertThatExceptionOfType(MatchValidationException.class).isThrownBy(() -> withRealParser.match(VACANCY_TEXT));
+		verify(model, times(4)).call(any(Prompt.class));
 	}
 
 	/**
